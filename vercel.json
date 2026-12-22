@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(www\\.)?cabohosted\\.com" }],
+      "destination": "https://www.caboondemand.com/",
+      "statusCode": 301
+    }
+  ]
+}
