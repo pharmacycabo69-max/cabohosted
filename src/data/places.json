@@ -1,0 +1,905 @@
+[
+ {
+  "id": "diamante-quivira",
+  "name": {
+   "en": "Diamante & Quivira",
+   "es": "Diamante y Quivira"
+  },
+  "aliases": [
+   "diamante",
+   "quivira",
+   "the dunes",
+   "oleada"
+  ],
+  "places": [
+   {
+    "id": "diamante-cabo-san-lucas",
+    "name": "Diamante Cabo San Lucas",
+    "homes": true
+   },
+   {
+    "id": "grand-hyatt-los-cabos",
+    "name": "Grand Hyatt Los Cabos"
+   },
+   {
+    "id": "grand-solmar-pacific-dunes-resort-golf-and-spa",
+    "name": "Grand Solmar Pacific Dunes Resort, Golf & Spa"
+   },
+   {
+    "id": "hard-rock-hotel-los-cabos",
+    "name": "Hard Rock Hotel Los Cabos"
+   },
+   {
+    "id": "nobu-hotel-los-cabos",
+    "name": "Nobu Hotel Los Cabos"
+   },
+   {
+    "id": "quivira-los-cabos",
+    "name": "Quivira Los Cabos",
+    "homes": true
+   },
+   {
+    "id": "rancho-san-lucas",
+    "name": "Rancho San Lucas",
+    "homes": true
+   }
+  ]
+ },
+ {
+  "id": "pacifico-sunset",
+  "name": {
+   "en": "Pacific Side & Sunset",
+   "es": "Lado Pacífico y Sunset"
+  },
+  "aliases": [
+   "pacific side",
+   "sunset",
+   "sunset point",
+   "pacifico",
+   "pacífico"
+  ],
+  "places": [
+   {
+    "id": "grand-solmar-lands-end-resort-and-spa",
+    "name": "Grand Solmar Land's End Resort & Spa"
+   },
+   {
+    "id": "montecristo-estates-luxury-villas",
+    "name": "Montecristo Estates Luxury Villas",
+    "homes": true
+   },
+   {
+    "id": "novaispania",
+    "name": "Novaispania",
+    "homes": true
+   },
+   {
+    "id": "playa-grande-resort",
+    "name": "Playa Grande Resort & Grand Spa",
+    "was": [
+     "Playa Grande Resort"
+    ]
+   },
+   {
+    "id": "pueblo-bonito-pacifica-golf-and-spa-resort",
+    "name": "Pueblo Bonito Pacifica Golf & Spa Resort"
+   },
+   {
+    "id": "pueblo-bonito-sunset-beach-golf-and-spa-resort",
+    "name": "Pueblo Bonito Sunset Beach Golf & Spa Resort",
+    "was": [
+     "Sunset Beach Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "solmar-resort",
+    "name": "Solmar Resort"
+   },
+   {
+    "id": "terrasol-beach-resort",
+    "name": "Terrasol Beach Resort"
+   },
+   {
+    "id": "the-ridge-at-playa-grande",
+    "name": "The Ridge at Playa Grande"
+   }
+  ]
+ },
+ {
+  "id": "pedregal",
+  "name": {
+   "en": "Pedregal",
+   "es": "Pedregal"
+  },
+  "aliases": [
+   "el pedregal",
+   "waldorf"
+  ],
+  "places": [
+   {
+    "id": "sandos-finisterra-los-cabos",
+    "name": "Sandos Finisterra Los Cabos"
+   },
+   {
+    "id": "waldorf-astoria-los-cabos-pedregal",
+    "name": "Waldorf Astoria Los Cabos Pedregal"
+   }
+  ]
+ },
+ {
+  "id": "marina-centro",
+  "name": {
+   "en": "Marina & Downtown Cabo",
+   "es": "Marina y Centro de Cabo"
+  },
+  "aliases": [
+   "marina",
+   "downtown",
+   "centro",
+   "paseo de la marina"
+  ],
+  "places": [
+   {
+    "id": "bajas-cactus-hotel-and-hostel",
+    "name": "Bajas Cactus Hotel & Hostel"
+   },
+   {
+    "id": "breathless-cabo-san-lucas-resort-and-spa",
+    "name": "Breathless Cabo San Lucas Resort & Spa"
+   },
+   {
+    "id": "cabo-vista-hotel",
+    "name": "Cabo Vista Hotel"
+   },
+   {
+    "id": "casa-bella-hotel",
+    "name": "Casa Bella Hotel Boutique",
+    "was": [
+     "Casa Bella Hotel"
+    ]
+   },
+   {
+    "id": "colmena-hotel-los-cabos-marina",
+    "name": "Colmena Hotel Los Cabos Marina"
+   },
+   {
+    "id": "hotel-estancia-real",
+    "name": "Estancia Real Los Cabos",
+    "was": [
+     "Hotel Estancia Real"
+    ]
+   },
+   {
+    "id": "hacienda-beach-club-and-residences",
+    "name": "Hacienda Beach Club & Residences"
+   },
+   {
+    "id": "hotel-dos-mares",
+    "name": "Hotel Dos Mares"
+   },
+   {
+    "id": "hotel-maria-elena",
+    "name": "Hotel Maria Elena"
+   },
+   {
+    "id": "hotel-pericue",
+    "name": "Hotel Pericue"
+   },
+   {
+    "id": "santa-fe-hotel-cabo-san-lucas",
+    "name": "Hotel Santa Fe Los Cabos by Villa Group",
+    "was": [
+     "Santa Fe Hotel Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "las-margaritas-hotel",
+    "name": "Las Margaritas Hotel"
+   },
+   {
+    "id": "los-milagros-hotel",
+    "name": "Los Milagros Hotel"
+   },
+   {
+    "id": "marina-fiesta-resort-and-spa",
+    "name": "Marina Fiesta Resort & Spa"
+   },
+   {
+    "id": "mayan-monkey-los-cabos",
+    "name": "Mayan Monkey Los Cabos"
+   },
+   {
+    "id": "morgan-apart-hotel-and-residences",
+    "name": "Morgan Apart-Hotel & Residences"
+   },
+   {
+    "id": "portofino-de-cabo-resort",
+    "name": "Portofino de Cabo Resort"
+   },
+   {
+    "id": "real-dorada",
+    "name": "Real Dorada"
+   },
+   {
+    "id": "siesta-suites-cabo-san-lucas",
+    "name": "Siesta Suites Boutique Hotel",
+    "was": [
+     "Siesta Suites Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "hotel-tesoro-los-cabos",
+    "name": "Tesoro Los Cabos",
+    "was": [
+     "Hotel Tesoro Los Cabos",
+     "Wyndham Cabo San Lucas Resort"
+    ]
+   },
+   {
+    "id": "the-bungalows-hotel",
+    "name": "The Bungalows Hotel"
+   }
+  ]
+ },
+ {
+  "id": "medano",
+  "name": {
+   "en": "Médano Beach",
+   "es": "Playa Médano"
+  },
+  "aliases": [
+   "medano",
+   "médano beach",
+   "medano beach"
+  ],
+  "places": [
+   {
+    "id": "bahia-hotel-cabo-san-lucas",
+    "name": "Bahia Hotel & Beach House",
+    "was": [
+     "Bahia Hotel Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "cabo-villas-beach-resort-and-spa",
+    "name": "Cabo Villas Beach Resort & Spa"
+   },
+   {
+    "id": "casa-dorada-los-cabos",
+    "name": "Casa Dorada Los Cabos"
+   },
+   {
+    "id": "city-express-cabo-san-lucas",
+    "name": "City Express Plus by Marriott Cabo San Lucas",
+    "was": [
+     "City Express Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "city-express-suites-by-marriott-cabo-san-lucas",
+    "name": "City Express Suites by Marriott Cabo San Lucas"
+   },
+   {
+    "id": "club-cascadas-de-baja",
+    "name": "Club Cascadas de Baja"
+   },
+   {
+    "id": "comfort-inn-cabo-san-lucas",
+    "name": "Comfort Inn Cabo San Lucas"
+   },
+   {
+    "id": "corazon-cabo-resort-and-spa",
+    "name": "Corazón Cabo Resort & Spa"
+   },
+   {
+    "id": "el-ameyal",
+    "name": "El Ameyal"
+   },
+   {
+    "id": "fairfield-inn-and-suites-cabo-san-lucas",
+    "name": "Fairfield by Marriott Los Cabos",
+    "was": [
+     "Fairfield Inn & Suites Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "holiday-inn-express-cabo-san-lucas",
+    "name": "Holiday Inn Express Cabo San Lucas"
+   },
+   {
+    "id": "hotel-casa-rosada",
+    "name": "Hotel Casa Rosada"
+   },
+   {
+    "id": "kadun-hotel-boutique",
+    "name": "Kadun Hotel Boutique"
+   },
+   {
+    "id": "los-patios-hotel",
+    "name": "Los Patios Hotel"
+   },
+   {
+    "id": "marina-sol",
+    "name": "Marina Sol",
+    "homes": true
+   },
+   {
+    "id": "me-cabo",
+    "name": "ME Cabo",
+    "was": [
+     "Meliá Cabo San Lucas"
+    ]
+   },
+   {
+    "id": "medano-hotel-and-suites",
+    "name": "Médano Hotel & Suites"
+   },
+   {
+    "id": "olas-hotel-familiar",
+    "name": "Olas Hotel Familiar"
+   },
+   {
+    "id": "positano-hotel",
+    "name": "Positano Hotel"
+   },
+   {
+    "id": "pueblo-bonito-los-cabos-blanco",
+    "name": "Pueblo Bonito Los Cabos Blanco"
+   },
+   {
+    "id": "pueblo-bonito-rose",
+    "name": "Pueblo Bonito Rosé"
+   },
+   {
+    "id": "puerto-cabos-village",
+    "name": "Puerto Cabos Village"
+   },
+   {
+    "id": "hotel-quinta-del-sol",
+    "name": "Quinta del Sol by Solmar",
+    "was": [
+     "Hotel Quinta del Sol"
+    ]
+   },
+   {
+    "id": "riu-palace-baja-california",
+    "name": "Riu Palace Baja California"
+   },
+   {
+    "id": "riu-palace-cabo-san-lucas",
+    "name": "Riu Palace Cabo San Lucas"
+   },
+   {
+    "id": "riu-santa-fe",
+    "name": "Riu Santa Fe"
+   },
+   {
+    "id": "seven-crown-hotel",
+    "name": "Seven Crown Express & Suites",
+    "was": [
+     "Seven Crown Hotel"
+    ]
+   },
+   {
+    "id": "villa-del-arco-beach-resort-and-spa",
+    "name": "Villa del Arco Beach Resort & Spa"
+   },
+   {
+    "id": "villa-del-palmar-beach-resort-and-spa",
+    "name": "Villa del Palmar Beach Resort & Spa"
+   },
+   {
+    "id": "villa-la-estancia-beach-resort-and-spa",
+    "name": "Villa La Estancia Beach Resort & Spa"
+   }
+  ]
+ },
+ {
+  "id": "cabo-bello-misiones",
+  "name": {
+   "en": "Cabo Bello & Misiones",
+   "es": "Cabo Bello y Misiones"
+  },
+  "aliases": [
+   "cabo bello",
+   "misiones del cabo",
+   "punta ballena",
+   "esperanza",
+   "the cape",
+   "el tezal"
+  ],
+  "places": [
+   {
+    "id": "cabo-bello",
+    "name": "Cabo Bello",
+    "homes": true
+   },
+   {
+    "id": "el-tezal",
+    "name": "El Tezal",
+    "homes": true
+   },
+   {
+    "id": "esperanza-an-auberge-resort",
+    "name": "Esperanza, Auberge Collection",
+    "was": [
+     "Esperanza, an Auberge Resort"
+    ]
+   },
+   {
+    "id": "hacienda-encantada-resort-and-spa",
+    "name": "Hacienda Encantada Resort & Residences",
+    "was": [
+     "Hacienda Encantada Resort & Spa"
+    ]
+   },
+   {
+    "id": "hyatt-vacation-club-at-sirena-del-mar",
+    "name": "Hyatt Vacation Club at Sirena del Mar"
+   },
+   {
+    "id": "los-cabos-golf-resort-trademark-collection-by-wyndham",
+    "name": "Los Cabos Golf Resort, Trademark Collection by Wyndham"
+   },
+   {
+    "id": "misiones-del-cabo",
+    "name": "Misiones del Cabo",
+    "homes": true
+   },
+   {
+    "id": "punta-ballena",
+    "name": "Punta Ballena",
+    "homes": true
+   },
+   {
+    "id": "sunrock-hotel-and-suites",
+    "name": "Sunrock Hotel & Suites"
+   },
+   {
+    "id": "the-cape-a-thompson-hotel",
+    "name": "The Cape, a Thompson Hotel"
+   },
+   {
+    "id": "the-residences-at-hacienda-encantada",
+    "name": "The Residences at Hacienda Encantada"
+   },
+   {
+    "id": "vista-encantada-spa-resort-and-residences",
+    "name": "Vista Encantada Spa Resort & Residences"
+   }
+  ]
+ },
+ {
+  "id": "cabo-del-sol",
+  "name": {
+   "en": "Cabo del Sol",
+   "es": "Cabo del Sol"
+  },
+  "aliases": [
+   "cabo del sol"
+  ],
+  "places": [
+   {
+    "id": "cabo-del-sol",
+    "name": "Cabo del Sol",
+    "homes": true
+   },
+   {
+    "id": "four-seasons-resort-cabo-san-lucas-at-cabo-del-sol",
+    "name": "Four Seasons Resort Cabo San Lucas at Cabo del Sol"
+   },
+   {
+    "id": "fiesta-americana-grand-los-cabos",
+    "name": "Grand Fiesta Americana Los Cabos",
+    "was": [
+     "Fiesta Americana Grand Los Cabos"
+    ]
+   },
+   {
+    "id": "hacienda-del-mar-los-cabos",
+    "name": "Hacienda del Mar Los Cabos, Autograph Collection",
+    "was": [
+     "Hacienda del Mar Los Cabos"
+    ]
+   },
+   {
+    "id": "live-aqua-los-cabos",
+    "name": "Live Aqua Private Residences Los Cabos",
+    "was": [
+     "Live Aqua Los Cabos"
+    ]
+   },
+   {
+    "id": "park-hyatt-cabo-del-sol",
+    "name": "Park Hyatt Cabo del Sol"
+   },
+   {
+    "id": "the-club-at-hacienda-del-mar",
+    "name": "The Club at Hacienda del Mar"
+   }
+  ]
+ },
+ {
+  "id": "corredor-chileno",
+  "name": {
+   "en": "Chileno Bay",
+   "es": "Bahía Chileno"
+  },
+  "aliases": [
+   "chileno",
+   "chileno bay",
+   "bahía chileno"
+  ],
+  "places": [
+   {
+    "id": "chileno-bay-resort-and-residences",
+    "name": "Chileno Bay Resort & Residences, Auberge Collection",
+    "was": [
+     "Chileno Bay Resort & Residences"
+    ]
+   },
+   {
+    "id": "garza-blanca-resort-and-spa-los-cabos",
+    "name": "Garza Blanca Resort & Spa Los Cabos"
+   },
+   {
+    "id": "grand-velas-boutique-los-cabos",
+    "name": "Grand Velas Boutique Los Cabos"
+   },
+   {
+    "id": "grand-velas-los-cabos",
+    "name": "Grand Velas Los Cabos"
+   },
+   {
+    "id": "mar-del-cabo-by-velas-resorts",
+    "name": "Mar del Cabo by Velas Resorts"
+   },
+   {
+    "id": "maravilla-los-cabos",
+    "name": "Maravilla Los Cabos",
+    "homes": true
+   },
+   {
+    "id": "montage-los-cabos",
+    "name": "Montage Los Cabos"
+   },
+   {
+    "id": "twin-dolphin",
+    "name": "Twin Dolphin",
+    "homes": true
+   }
+  ]
+ },
+ {
+  "id": "palmilla",
+  "name": {
+   "en": "Palmilla",
+   "es": "Palmilla"
+  },
+  "aliases": [
+   "one and only",
+   "one&only",
+   "las ventanas",
+   "cabo real"
+  ],
+  "places": [
+   {
+    "id": "cabo-real",
+    "name": "Cabo Real",
+    "homes": true
+   },
+   {
+    "id": "dreams-los-cabos-suites-golf-resort-and-spa",
+    "name": "Dreams Los Cabos Suites Golf Resort & Spa"
+   },
+   {
+    "id": "el-dorado-golf-and-beach-club",
+    "name": "El Dorado Golf & Beach Club",
+    "homes": true
+   },
+   {
+    "id": "hampton-inn-and-suites-by-hilton-los-cabos",
+    "name": "Hampton Inn & Suites by Hilton Los Cabos"
+   },
+   {
+    "id": "hilton-los-cabos",
+    "name": "Hilton Los Cabos"
+   },
+   {
+    "id": "las-ventanas-al-paraiso",
+    "name": "Las Ventanas al Paraíso"
+   },
+   {
+    "id": "le-blanc-spa-resort-los-cabos",
+    "name": "Le Blanc Spa Resort Los Cabos"
+   },
+   {
+    "id": "marquis-los-cabos",
+    "name": "Marquis Los Cabos"
+   },
+   {
+    "id": "one-and-only-palmilla",
+    "name": "One&Only Palmilla"
+   },
+   {
+    "id": "paradisus-los-cabos",
+    "name": "Paradisus Los Cabos"
+   },
+   {
+    "id": "solaz-a-luxury-collection-resort",
+    "name": "Solaz, a Luxury Collection Resort"
+   },
+   {
+    "id": "the-westin-resort-and-spa-los-cabos",
+    "name": "The Westin Los Cabos Resort Villas & Spa",
+    "was": [
+     "The Westin Resort & Spa Los Cabos"
+    ]
+   },
+   {
+    "id": "villa-la-valencia-beach-resort",
+    "name": "Villa la Valencia Beach Resort"
+   },
+   {
+    "id": "villas-del-mar",
+    "name": "Villas del Mar",
+    "homes": true
+   },
+   {
+    "id": "zoetry-casa-del-mar-los-cabos",
+    "name": "Zoëtry Casa del Mar Los Cabos"
+   }
+  ]
+ },
+ {
+  "id": "costa-azul",
+  "name": {
+   "en": "Costa Azul",
+   "es": "Costa Azul"
+  },
+  "aliases": [
+   "zippers",
+   "acapulquito"
+  ],
+  "places": [
+   {
+    "id": "cabo-surf-hotel",
+    "name": "Cabo Surf Hotel & Spa",
+    "was": [
+     "Cabo Surf Hotel"
+    ]
+   },
+   {
+    "id": "casa-costa-azul-hotel-boutique",
+    "name": "Casa Costa Azul Hotel Boutique"
+   },
+   {
+    "id": "krystal-grand-los-cabos",
+    "name": "Krystal Grand Los Cabos"
+   },
+   {
+    "id": "mariamar-suites",
+    "name": "MariaMar Suites"
+   },
+   {
+    "id": "querencia",
+    "name": "Querencia",
+    "homes": true
+   }
+  ]
+ },
+ {
+  "id": "zona-hotelera-san-jose",
+  "name": {
+   "en": "San José del Cabo Hotel Zone",
+   "es": "Zona Hotelera de San José del Cabo"
+  },
+  "aliases": [
+   "hotel zone",
+   "san jose hotel zone",
+   "zona hotelera",
+   "viceroy"
+  ],
+  "places": [
+   {
+    "id": "gr-solaris-lighthouse",
+    "name": "GR Solaris Lighthouse",
+    "was": [
+     "Barceló Grand Faro Los Cabos"
+    ]
+   },
+   {
+    "id": "grand-decameron-los-cabos",
+    "name": "Grand Decameron Los Cabos"
+   },
+   {
+    "id": "cabo-azul",
+    "name": "Hilton Vacation Club Cabo Azul Los Cabos",
+    "was": [
+     "Cabo Azul"
+    ]
+   },
+   {
+    "id": "hyatt-place-los-cabos",
+    "name": "Hyatt Place Los Cabos"
+   },
+   {
+    "id": "hyatt-ziva-los-cabos",
+    "name": "Hyatt Ziva Los Cabos"
+   },
+   {
+    "id": "las-mananitas",
+    "name": "Las Mañanitas",
+    "homes": true
+   },
+   {
+    "id": "posada-real-los-cabos",
+    "name": "Posada Real Los Cabos"
+   },
+   {
+    "id": "royal-solaris-los-cabos",
+    "name": "Royal Solaris Los Cabos"
+   },
+   {
+    "id": "santa-maria-hotel-and-suites",
+    "name": "Santa María Hotel & Suites"
+   },
+   {
+    "id": "viceroy-los-cabos",
+    "name": "Viceroy Los Cabos"
+   },
+   {
+    "id": "grand-mayan-los-cabos",
+    "name": "Vidanta Los Cabos",
+    "was": [
+     "Grand Mayan Los Cabos"
+    ]
+   },
+   {
+    "id": "worldmark-coral-baja",
+    "name": "WorldMark Coral Baja"
+   }
+  ]
+ },
+ {
+  "id": "centro-san-jose",
+  "name": {
+   "en": "Downtown San José del Cabo",
+   "es": "Centro de San José del Cabo"
+  },
+  "aliases": [
+   "san jose downtown",
+   "centro historico",
+   "plaza mijares"
+  ],
+  "places": [
+   {
+    "id": "casa-ceci-inn",
+    "name": "Casa Ceci Inn"
+   },
+   {
+    "id": "casa-natalia",
+    "name": "Casa Natalia"
+   },
+   {
+    "id": "cielito-lindo-hotel",
+    "name": "Cielito Lindo Hotel"
+   },
+   {
+    "id": "drift-san-jose",
+    "name": "Drift San José"
+   },
+   {
+    "id": "el-encanto-inn-and-suites",
+    "name": "El Encanto Inn & Suites"
+   },
+   {
+    "id": "flamboyan-hotel-and-residences",
+    "name": "Flamboyan Hotel & Residences"
+   },
+   {
+    "id": "hotel-boutique-plaza-doradas",
+    "name": "Hotel Boutique Plaza Doradas"
+   },
+   {
+    "id": "hotel-colli",
+    "name": "Hotel Colli"
+   },
+   {
+    "id": "hotel-diana",
+    "name": "Hotel Diana"
+   },
+   {
+    "id": "hotel-posada-senor-manana",
+    "name": "Hotel Posada Señor Mañana"
+   },
+   {
+    "id": "laiva-hotel-san-jose-by-tasman",
+    "name": "Laiva Hotel San José by Tasman"
+   },
+   {
+    "id": "posada-terranova",
+    "name": "Posada Terranova"
+   },
+   {
+    "id": "surf-hostel-the-riptide",
+    "name": "Surf Hostel The Riptide"
+   },
+   {
+    "id": "tropicana-inn",
+    "name": "Tropicana Los Cabos, Tapestry Collection by Hilton",
+    "was": [
+     "Tropicana Inn"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "puerto-los-cabos",
+  "name": {
+   "en": "Puerto Los Cabos",
+   "es": "Puerto Los Cabos"
+  },
+  "aliases": [
+   "secrets",
+   "jw marriott",
+   "el ganzo",
+   "marina puerto los cabos"
+  ],
+  "places": [
+   {
+    "id": "acre-resort",
+    "name": "Acre Resort"
+   },
+   {
+    "id": "casa-maat-at-jw-marriott-los-cabos",
+    "name": "Casa Maat at JW Marriott Los Cabos"
+   },
+   {
+    "id": "el-encanto-de-la-laguna",
+    "name": "El Encanto de la Laguna",
+    "homes": true
+   },
+   {
+    "id": "fundadores",
+    "name": "Fundadores",
+    "homes": true
+   },
+   {
+    "id": "hotel-ambar",
+    "name": "Hotel Ámbar"
+   },
+   {
+    "id": "el-ganzo",
+    "name": "Hotel El Ganzo",
+    "was": [
+     "El Ganzo"
+    ]
+   },
+   {
+    "id": "jw-marriott-los-cabos",
+    "name": "JW Marriott Los Cabos"
+   },
+   {
+    "id": "la-marina-inn",
+    "name": "La Marina Inn"
+   },
+   {
+    "id": "la-playita-hostal",
+    "name": "La Playita Hostal"
+   },
+   {
+    "id": "mision-la-serena",
+    "name": "Misión La Serena"
+   },
+   {
+    "id": "secrets-puerto-los-cabos",
+    "name": "Secrets Puerto Los Cabos"
+   },
+   {
+    "id": "zadun-a-ritz-carlton-reserve",
+    "name": "Zadún, a Ritz-Carlton Reserve"
+   }
+  ]
+ }
+]

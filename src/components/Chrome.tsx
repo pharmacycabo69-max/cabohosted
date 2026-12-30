@@ -3,6 +3,7 @@ import type { Lang } from '@/data/packages';
 import { site } from '@/config/site';
 import { dict } from '@/i18n/dict';
 import { routes } from '@/lib/routes';
+import { waLink } from '@/lib/whatsapp';
 import LangSwitch from './LangSwitch';
 import MobileMenu from './MobileMenu';
 
@@ -37,6 +38,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="max-w-sm">
           <p className="font-serif text-xl text-white">{site.name}</p>
           <p className="mt-2 text-sm">{t.footer} {t.priceUsd}</p>
+          {site.whatsappNumber && <p className="mt-2 text-sm"><a href={waLink(t.contact.waText)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">WhatsApp {site.phoneDisplay}</a></p>}
           {site.email && <p className="mt-2 text-sm">{site.email}</p>}
         </div>
         <nav className="grid gap-2 text-sm">

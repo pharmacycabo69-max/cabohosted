@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { earliestDate, fits, getPackage, packages, quote } from '../src/data/packages.ts';
+import { earliestDate, fits, getPackage, packages, quote, recommend } from '../src/data/packages.ts';
 
 // Totals approved by the owner on 2026-12-29 (package plus drop-off; per bag for Welcome Bags).
 const approved = {
@@ -65,4 +65,28 @@ test('titles leave the sister sites their searches', () => {
   for (const p of packages) for (const l of ['en', 'es']) assert.doesNotMatch(p.title[l], reserved);
   const dict = readFileSync(new URL('../src/i18n/dict.ts', import.meta.url), 'utf8');
   for (const [, title] of dict.matchAll(/(?:metaTitle|h1): '([^']+)'/g)) assert.doesNotMatch(title, reserved);
+});
+
+test('the picker offers 3 to 5 packages that work, for every place and group', () => {
+  for (const type of ['hotel', 'villa', 'condo']) for (const group of ['couple', 'family', 'friends', 'wedding', 'business']) for (const kitchen of [undefined, 'yes', 'no', 'unsure']) for (const fridge of [undefined, 'no']) {
+    const { picks } = recommend({ type, group, date: '2099-01-01', kitchen, fridge });
+    assert.ok(picks.length >= 3 && picks.length <= 5, `${type} ${group} ${kitchen}: ${picks.map((p) => p.id)}`);
+    const cooks = picks.some((p) => p.needs === 'kitchen');
+    if (kitchen === 'no' || (type === 'hotel' && kitchen !== 'yes')) assert.ok(!cooks, `${type} ${kitchen}`);
+    if (fridge === 'no') assert.ok(!picks.some((p) => p.needs === 'fridge'));
+  }
+  assert.deepEqual(recommend({ type: 'yacht', group: 'couple', date: '2099-01-01' }).picks.map((p) => p.id).sort(), ['boat-day', 'crew-kit']);
+});
+
+test('packages that cannot be ready by the arrival date are not offered', () => {
+  const r = recommend({ type: 'hotel', group: 'couple', date: '2027-01-09' }, new Date('2027-01-10T05:00:00Z'));
+  assert.deepEqual(r.picks.map((p) => p.id), ['lost-luggage']);
+  assert.ok(r.tooSoon.length > 2);
+});
+
+test('the list of places has unique ids', () => {
+  const zones = JSON.parse(readFileSync(new URL('../src/data/places.json', import.meta.url), 'utf8'));
+  const ids = zones.flatMap((z) => z.places.map((p) => p.id));
+  assert.equal(ids.length, 154);
+  assert.equal(new Set(ids).size, 154);
 });

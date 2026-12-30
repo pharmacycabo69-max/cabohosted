@@ -2,18 +2,21 @@
  * Single source of truth for contact data and shared links.
  * Packages, contents and prices live in src/data/packages.ts.
  *
- * `whatsappNumber` and `email` stay null until the owner confirms the sales
- * line and the mailbox works. While null, nothing on the site shows them.
+ * The WhatsApp line is Cabo On Demand's, shared for now by decision of the owner
+ * (2026-12-29). Messages start with "Cabo Hosted" so the team can tell them apart.
+ * `email` stays null until the mailbox works; while null, nothing shows it.
  */
 export const site: {
   name: string;
   url: string;
   whatsappNumber: string | null; // digits only, with country code
+  phoneDisplay: string | null;
   email: string | null;
 } = {
   name: 'Cabo Hosted',
   url: 'https://www.cabohosted.com',
-  whatsappNumber: null,
+  whatsappNumber: '5216242172682',
+  phoneDisplay: '+52 624 217 2682',
   email: null,
 };
 

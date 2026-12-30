@@ -286,6 +286,32 @@ export function fits(p: Package, place: PlaceType, has: { kitchen?: Answer; frid
   return answer === 'yes' ? 'yes' : 'ask';
 }
 
+const RANK: Record<Audience, string[]> = {
+  couple: ['minibar-swap', 'beach-bag', 'room-ready', 'late-landing'],
+  family: ['little-travelers', 'room-ready', 'beach-bag', 'late-landing'],
+  friends: ['crew-kit', 'beach-bag', 'boat-day', 'golf-day', 'minibar-swap'],
+  wedding: ['welcome-bags', 'crew-kit', 'boat-day', 'lost-luggage'],
+  business: ['welcome-bags', 'room-ready', 'minibar-swap', 'golf-day', 'late-landing'],
+};
+
+/** Up to five packages that work for this stay, best first. `tooSoon` are the ones the date rules out. */
+export function recommend(stay: { type: PlaceType; group: Audience; date: string; kitchen?: Answer; fridge?: Answer }, now = new Date()) {
+  const { type, group, date, kitchen, fridge } = stay;
+  // Hotel rooms rarely have a kitchen, so those packages wait for a clear yes.
+  const hasKitchen = kitchen === 'yes' || (type !== 'hotel' && kitchen !== 'no');
+  const order = [...(hasKitchen ? ['first-morning', 'settle-in'] : []), ...RANK[group]];
+  const rank = (p: Package) => (order.includes(p.id) ? order.indexOf(p.id) : order.length);
+  const works = packages
+    .filter((p) => fits(p, type, { kitchen, fridge }) !== 'no' && (p.needs !== 'kitchen' || hasKitchen))
+    .filter((p) => type === 'yacht' || p.audiences.includes(group))
+    .sort((a, b) => rank(a) - rank(b));
+  const inTime = works.filter((p) => earliestDate(p, now) <= date);
+  // Nobody plans to lose a suitcase: only show that kit for arrivals within two days.
+  const soon = earliestDate(getPackage('settle-in')!, now) >= date;
+  const planned = inTime.filter((p) => soon || p.id !== 'lost-luggage');
+  return { picks: planned.slice(0, 5), tooSoon: works.filter((p) => !inTime.includes(p)) };
+}
+
 export type Quote = { unit: number; units: number; subtotal: number; handoff: number; total: number; hasAlcohol: boolean; items: Item[]; size: Size };
 
 /** The only place a total is calculated. The page and the server both use it. */

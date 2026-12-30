@@ -2,25 +2,36 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { earliestDate, fits, getPackage, packages, quote, type Answer, type Audience, type Lang, type PlaceType } from '@/data/packages';
+import { earliestDate, fits, getPackage, packages, quote, type Answer, type Audience, type Lang } from '@/data/packages';
 import { dict } from '@/i18n/dict';
-import { Options } from './PackageChooser';
+import { loadStay, saveStay, type Stay } from '@/lib/stay';
+import { waLink } from '@/lib/whatsapp';
+import { Options } from './Options';
+import PlaceField from './PlaceField';
 import Total from './Total';
 
 export default function RequestForm({ lang }: { lang: Lang }) {
   const params = useSearchParams();
   const t = dict[lang];
   const b = t.build;
-  const [place, setPlace] = useState<PlaceType | ''>('');
-  const [group, setGroup] = useState<Audience | ''>('');
+  const [stay, setStay] = useState<Stay>(loadStay);
+  const { type: place, group, date } = stay;
   const [id, setId] = useState(getPackage(params.get('package') ?? '')?.id ?? '');
   const p = getPackage(id);
   const [sizeId, setSize] = useState(params.get('size') ?? '');
   const [free, setFree] = useState(params.get('version') === 'alcohol-free');
   const [unitsText, setUnits] = useState(params.get('units') ?? '');
-  const [answer, setAnswer] = useState<Answer | ''>('');
-  const [date, setDate] = useState('');
+  const [waText, setWaText] = useState('');
+  const [waOpened, setWaOpened] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid'>('idle');
+
+  const answer = p?.needs ? stay[p.needs] : '';
+
+  function update(part: Partial<Stay>) {
+    const next = { ...stay, ...part };
+    setStay(next);
+    saveStay(next);
+  }
 
   const size = p && (p.sizes.find((s) => s.id === sizeId) ?? p.sizes[0]);
   const units = p?.minUnits ? Number(unitsText || p.minUnits) : 1;
@@ -31,16 +42,31 @@ export default function RequestForm({ lang }: { lang: Lang }) {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!p || !size || !q || fit === 'no' || early) return setStatus('invalid');
+    if (!p || !size || !q || !place || !stay.place.trim() || fit === 'no' || early) return setStatus('invalid');
     setStatus('sending');
     const f = new FormData(e.currentTarget);
-    const text = (k: string) => String(f.get(k) ?? '');
+    const text = (k: string) => String(f.get(k) ?? '').trim();
+    const chosen = p.extras.filter((x) => f.getAll('extras').includes(x.en)).map((x) => x[lang]);
+    // Ready in case the form cannot send: the guest can pass on the same request by WhatsApp.
+    setWaOpened(false);
+    setWaText([
+      'Cabo Hosted',
+      `${b.package}: ${p.name}, ${size.label[lang]}${size.alcoholFree ? `, ${free ? t.detail.alcoholFree : t.detail.regular}` : ''}${p.minUnits ? `, ${units}` : ''}`,
+      `${t.detail.total}: $${q.total} USD${chosen.length ? ` + ${b.extras.toLowerCase()}` : ''}`,
+      ...(chosen.length ? [`${b.extras}: ${chosen.join(', ')}`] : []),
+      `${t.places[place]}: ${stay.place.trim()}`,
+      ...(p.needs && answer ? [`${b[p.needs]} ${b.answers[answer]}`] : []),
+      `${b.date}: ${date}`,
+      ...(group ? [`${b.group} ${b.groups[group]}`] : []),
+      `${b.name}: ${text('name')}`,
+      ...(text('notes') ? [`${b.notes}: ${text('notes')}`] : []),
+    ].join('\n'));
     try {
       const res = await fetch('/api/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          lang, placeType: place, place: text('place'), date, group, packageId: p.id, sizeId: size.id, alcoholFree: free, units,
+          lang, placeType: place, place: stay.place.trim(), placeId: stay.placeId, date, group, packageId: p.id, sizeId: size.id, alcoholFree: free, units,
           answer: p.needs ? answer : undefined, extras: f.getAll('extras'), adult: f.get('adult') === 'on',
           name: text('name'), phone: text('phone'), notes: text('notes'), company: text('company'),
         }),
@@ -59,24 +85,23 @@ export default function RequestForm({ lang }: { lang: Lang }) {
     <form onSubmit={onSubmit} className="space-y-12">
       <section className="space-y-6">
         <h2 className="text-2xl">{b.s1}</h2>
-        <Options name="placeType" legend={b.placeType} value={place} onChange={(v) => { setPlace(v as PlaceType); setAnswer(''); }} options={(['hotel', 'villa', 'condo', 'yacht'] as const).map((k) => [k, t.places[k]])} />
-        <label className="block font-semibold">{b.place}<input name="place" required maxLength={120} autoComplete="off" className="field mt-2" /></label>
-        <label className="block font-semibold">{b.date}<input type="date" name="date" required min={min} value={date} onChange={(e) => setDate(e.target.value)} className="field mt-2 max-w-60" /></label>
+        <PlaceField lang={lang} stay={stay} onChange={update} />
+        <label className="block font-semibold">{b.date}<input type="date" name="date" required min={min} value={date} onChange={(e) => update({ date: e.target.value })} className="field mt-2 max-w-60" /></label>
         {early && <p className="text-sm text-terracotta-dark">{b.early(min!)}</p>}
-        <Options name="group" legend={b.group} value={group} onChange={(v) => setGroup(v as Audience)} options={(Object.keys(b.groups) as Audience[]).map((k) => [k, b.groups[k]])} />
+        <Options name="group" legend={b.group} value={group} onChange={(v) => update({ group: v as Audience })} options={(Object.keys(b.groups) as Audience[]).map((k) => [k, b.groups[k]])} />
       </section>
 
       <section className="space-y-6">
         <h2 className="text-2xl">{b.s2}</h2>
         <label className="block font-semibold">{b.package}
-          <select required value={id} onChange={(e) => { setId(e.target.value); setSize(''); setFree(false); setUnits(''); setAnswer(''); }} className="field mt-2">
+          <select required value={id} onChange={(e) => { setId(e.target.value); setSize(''); setFree(false); setUnits(''); }} className="field mt-2">
             <option value="">{b.choose}</option>
             {packages.map((x) => <option key={x.id} value={x.id} disabled={!!place && fits(x, place) === 'no'}>{x.name}</option>)}
           </select>
         </label>
         {p && size && (
           <>
-            {p.needs && place && p.places.includes(place) && <Options name="answer" legend={b[p.needs]} value={answer} onChange={(v) => setAnswer(v as Answer)} options={(['yes', 'no', 'unsure'] as const).map((k) => [k, b.answers[k]])} />}
+            {p.needs && place && p.places.includes(place) && <Options name="answer" legend={b[p.needs]} value={answer} onChange={(v) => update({ [p.needs!]: v as Answer })} options={(['yes', 'no', 'unsure'] as const).map((k) => [k, b.answers[k]])} />}
             {answer === 'unsure' && <p className="text-sm text-navy/75">{b.unsureNote}</p>}
             {fit === 'no' && <p role="alert" className="font-semibold text-terracotta-dark">{b.noFit}</p>}
             {p.sizes.length > 1 && <Options name="size" legend={t.detail.size} value={size.id} onChange={setSize} options={p.sizes.map((s) => [s.id, s.label[lang]])} />}
@@ -104,6 +129,8 @@ export default function RequestForm({ lang }: { lang: Lang }) {
         <button type="submit" disabled={status === 'sending' || fit === 'no'} className="btn-primary w-full disabled:opacity-60">{status === 'sending' ? b.sending : b.send}</button>
         <p className="text-sm text-navy/75">{t.detail.noCharge} {b.privacy}</p>
         <div role="alert">{(status === 'error' || status === 'invalid') && <p className="font-semibold text-terracotta-dark">{b[status]}</p>}</div>
+        {status === 'error' && <button type="button" onClick={() => { window.open(waLink(waText), '_blank', 'noopener,noreferrer'); setWaOpened(true); }} className="btn-outline w-full">{b.viaWa}</button>}
+        {waOpened && <p role="status" className="text-sm">{b.waOpened}</p>}
       </section>
     </form>
   );

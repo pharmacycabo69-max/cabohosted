@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
-import HostNote from '@/components/HostNote';
+import StayPicker from '@/components/StayPicker';
 import PackageChooser from '@/components/PackageChooser';
 import PackageList, { PackageRow } from '@/components/PackageList';
 import RequestForm from '@/components/RequestForm';
@@ -8,6 +8,7 @@ import { siblings, site } from '@/config/site';
 import { getPackage, packages, type Lang } from '@/data/packages';
 import { dict } from '@/i18n/dict';
 import { routes } from '@/lib/routes';
+import { waLink } from '@/lib/whatsapp';
 
 type P = { lang: Lang };
 
@@ -31,23 +32,13 @@ function Head({ title, intro }: { title: string; intro: string }) {
 
 export function Home({ lang }: P) {
   const t = dict[lang];
-  const sample = getPackage('room-ready')!;
   const featured = ['room-ready', 'late-landing', 'welcome-bags', 'crew-kit', 'first-morning'];
   return (
     <>
-      <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:py-24">
-          <div>
-            <h1 className="text-balance text-5xl sm:text-6xl lg:text-7xl">{t.home.h1}</h1>
-            <p className="mt-6 max-w-md text-xl text-white/85">{t.home.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={routes.build[lang]} className="btn-primary">{t.cta}</Link>
-              <Link href={routes.packages[lang]} className="btn border border-white/60 text-white hover:bg-white hover:text-navy">{t.home.see}</Link>
-            </div>
-          </div>
-          <HostNote title={`${t.home.noteTitle}: ${sample.name}`} items={sample.sizes[0].items} lang={lang} />
-        </div>
-      </section>
+      <StayPicker lang={lang}>
+        <h1 className="text-balance text-5xl sm:text-6xl lg:text-7xl">{t.home.h1}</h1>
+        <p className="mt-6 max-w-md text-xl text-white/85">{t.home.intro}</p>
+      </StayPicker>
       <section className="section">
         <h2 className="max-w-2xl text-balance text-3xl sm:text-4xl">{t.home.linesTitle}</h2>
         <ul className="mt-8 divide-y divide-navy/15 border-y border-navy/15">
@@ -119,7 +110,7 @@ export function Contact({ lang }: P) {
       <Head title={t.h1} intro={t.intro} />
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href={routes.build[lang]} className="btn-primary">{dict[lang].cta}</Link>
-        {site.whatsappNumber && <a href={`https://wa.me/${site.whatsappNumber}`} className="btn-outline">{t.wa}</a>}
+        {site.whatsappNumber && <a href={waLink(t.waText)} target="_blank" rel="noopener noreferrer" className="btn-outline">{t.wa}</a>}
       </div>
       <section className="mt-16 max-w-2xl border-t border-navy/20 pt-8">
         <h2 className="text-2xl">{t.healthTitle}</h2>
