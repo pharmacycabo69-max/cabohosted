@@ -4,10 +4,11 @@ import PlaceDirectory, { PlaceLinks } from '@/components/PlaceDirectory';
 import StayPicker from '@/components/StayPicker';
 import PackageChooser from '@/components/PackageChooser';
 import PackageList, { PackageRow } from '@/components/PackageList';
+import PartnerForm from '@/components/PartnerForm';
 import RequestForm from '@/components/RequestForm';
 import { siblings, site } from '@/config/site';
 import { areas, type Area } from '@/data/areas';
-import { getPackage, packages, type Lang } from '@/data/packages';
+import { getPackage, packages, quote, type Lang } from '@/data/packages';
 import { dict } from '@/i18n/dict';
 import { areaPlaces } from '@/lib/places';
 import { areaPath, routes } from '@/lib/routes';
@@ -15,10 +16,10 @@ import { waLink } from '@/lib/whatsapp';
 
 type P = { lang: Lang };
 
-function Steps({ lang }: P) {
+function Steps({ steps }: { steps: string[][] }) {
   return (
-    <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-      {dict[lang].how.steps.map(([title, desc], i) => (
+    <ol className={`grid gap-x-10 gap-y-8 sm:grid-cols-2 ${steps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+      {steps.map(([title, desc], i) => (
         <li key={title}>
           <span className="font-serif text-3xl text-terracotta-dark">{i + 1}</span>
           <h3 className="mt-2 text-xl">{title}</h3>
@@ -52,7 +53,7 @@ export function Home({ lang }: P) {
       <section className="bg-sand-dark">
         <div className="section">
           <h2 className="mb-10 max-w-2xl text-balance text-3xl sm:text-4xl">{t.home.stepsTitle}</h2>
-          <Steps lang={lang} />
+          <Steps steps={t.how.steps} />
         </div>
       </section>
     </>
@@ -110,6 +111,63 @@ export function AreaPage({ lang, area }: P & { area: Area }) {
   );
 }
 
+export function Groups({ lang }: P) {
+  const t = dict[lang].groups;
+  const p = dict[lang].packages;
+  const bags = getPackage('welcome-bags')!;
+  return (
+    <>
+      <div className="section">
+        <Head title={t.h1} intro={t.intro} />
+        <Link href={`${routes.build[lang]}?package=welcome-bags`} className="btn-primary mt-8">{t.order}</Link>
+        <h2 className="mt-16 text-3xl">{t.kits}</h2>
+        <ul className="mt-4 divide-y divide-navy/15 border-y border-navy/15">{['welcome-bags', 'crew-kit', 'golf-day', 'boat-day'].map((id) => <PackageRow key={id} id={id} lang={lang} />)}</ul>
+        <section className="mt-16 max-w-2xl">
+          <h2 className="text-3xl">{t.mathTitle}</h2>
+          <p className="mt-2 text-navy/80">{t.mathIntro}</p>
+          <dl className="mt-5 divide-y divide-navy/15 border-y border-navy/15">
+            {[10, 25, 50].map((n) => <div key={n} className="flex items-baseline justify-between py-4"><dt>{t.mathRow(n)}</dt><dd className="font-serif text-2xl">${quote(bags, 'classic', false, n)!.total.toLocaleString('en-US')}</dd></div>)}
+          </dl>
+          <p className="mt-4 text-sm text-navy/80">{t.mathNote}</p>
+        </section>
+      </div>
+      <section className="bg-sand-dark"><div className="section"><h2 className="mb-10 text-3xl">{t.stepsTitle}</h2><Steps steps={t.steps} /></div></section>
+      <div className="section">
+        <h2 className="text-3xl">{t.qTitle}</h2>
+        <dl className="mt-6 max-w-2xl space-y-7">{t.questions.map(([q, a]) => <div key={q}><dt className="text-lg font-semibold">{q}</dt><dd className="mt-1 leading-7 text-navy/80">{a}</dd></div>)}</dl>
+        <div className="mt-14 max-w-2xl space-y-3 border-t border-navy/20 pt-8 text-navy/80">
+          <p>{p.celebrations} <a href={siblings.celebrations} className="font-semibold text-terracotta-dark underline underline-offset-4">{p.celebrationsLink}</a></p>
+          <p>{t.partner} <Link href={routes.partners[lang]} className="font-semibold text-terracotta-dark underline underline-offset-4">{t.partnerLink}</Link></p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function Partners({ lang }: P) {
+  const t = dict[lang].partners;
+  return (
+    <>
+      <div className="section">
+        <Head title={t.h1} intro={t.intro} />
+        <a href="#partner-form" className="btn-primary mt-8">{t.formTitle}</a>
+        <h2 className="mt-16 text-3xl">{t.offerTitle}</h2>
+        <dl className="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">{t.offers.map(([k, v]) => <div key={k} className="border-t border-navy/20 pt-4"><dt className="font-serif text-xl">{k}</dt><dd className="mt-1 text-navy/80">{v}</dd></div>)}</dl>
+        <p className="mt-10 max-w-2xl text-navy/80"><strong className="text-navy">{t.whoTitle}.</strong> {t.who}</p>
+        <h2 className="mt-16 text-3xl">{t.start}</h2>
+        <ul className="mt-4 divide-y divide-navy/15 border-y border-navy/15">{['first-morning', 'settle-in', 'room-ready', 'welcome-bags'].map((id) => <PackageRow key={id} id={id} lang={lang} />)}</ul>
+      </div>
+      <section id="partner-form" className="scroll-mt-16 bg-sand-dark">
+        <div className="mx-auto max-w-2xl px-5 py-16">
+          <h2 className="text-3xl">{t.formTitle}</h2>
+          <p className="mt-2 text-navy/80">{t.formIntro}</p>
+          <div className="mt-8"><PartnerForm lang={lang} /></div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export function PackagePage({ lang, id }: P & { id: string }) {
   const p = getPackage(id)!;
   const t = dict[lang];
@@ -138,7 +196,7 @@ export function How({ lang }: P) {
   return (
     <div className="section">
       <Head title={t.h1} intro={t.intro} />
-      <div className="mt-12"><Steps lang={lang} /></div>
+      <div className="mt-12"><Steps steps={t.steps} /></div>
       <h2 className="mt-16 text-3xl">{t.rulesTitle}</h2>
       <ul className="mt-5 max-w-2xl divide-y divide-navy/15 border-y border-navy/15">{t.rules.map((r) => <li key={r} className="py-4">{r}</li>)}</ul>
       <Link href={routes.build[lang]} className="btn-primary mt-10">{dict[lang].cta}</Link>

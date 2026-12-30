@@ -7,10 +7,10 @@ const nextConfig = {
     if (process.env.VERCEL_ENV !== 'production') return [];
     return { beforeFiles: [{ source: '/:path*', destination: '/coming-soon.html' }] };
   },
-  // Páginas del sitio anterior. Temporales hasta que existan /groups y /partners.
+  // Páginas del sitio anterior. Temporales: pasan a permanentes en el lanzamiento.
   async redirects() {
     return [
-      ...['/celebrations', '/events', '/experiences'].map((source) => ({ source, destination: '/packages', permanent: false })),
+      ...['/celebrations', '/events', '/experiences'].map((source) => ({ source, destination: '/groups', permanent: false })),
       { source: '/about', destination: '/how-it-works', permanent: false },
       { source: '/health', destination: '/contact', permanent: false },
     ];

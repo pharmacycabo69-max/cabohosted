@@ -1,12 +1,10 @@
 import { NextResponse } from 'next/server';
 import { earliestDate, fits, getPackage, quote, type Answer, type Audience, type PlaceType } from '@/data/packages';
+import { bad, sendToTeam, text } from '@/lib/email';
 import { getPlace } from '@/lib/places';
 
-const esc = (s: unknown) => String(s ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]!);
-const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const PLACE_ES: Record<PlaceType, string> = { hotel: 'hotel', villa: 'villa', condo: 'condo', yacht: 'yate' };
 const GROUP_ES: Record<Audience, string> = { couple: 'Pareja', family: 'Familia', friends: 'Amigos', wedding: 'Grupo de boda', business: 'Negocios' };
-const bad = (error: string) => NextResponse.json({ error }, { status: 400 });
 
 export async function POST(req: Request) {
   const b = await req.json().catch(() => null);
@@ -32,9 +30,6 @@ export async function POST(req: Request) {
   if (!q) return bad('size');
   if (q.hasAlcohol && b.adult !== true) return bad('adult');
 
-  const { RESEND_API_KEY: key, REQUEST_FROM_EMAIL: from, REQUEST_TO_EMAIL: to } = process.env;
-  if (!key || !from || !to) return NextResponse.json({ error: 'Email not configured' }, { status: 500 });
-
   const extras = p.extras.filter((x) => Array.isArray(b.extras) && b.extras.includes(x.en)).map((x) => x.es);
   const rows: [string, unknown][] = [
     ['Paquete', `${p.name}, ${q.size.label.es}${q.size.alcoholFree ? (q.hasAlcohol ? ', con alcohol' : ', sin alcohol') : ''}${p.minUnits ? `, ${q.units} bolsas` : ''}`],
@@ -47,15 +42,5 @@ export async function POST(req: Request) {
     ['Notas', text(b.notes, 2000) || 'Ninguna'], ['Idioma', b.lang === 'es' ? 'Español' : 'Inglés'],
   ];
 
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to, subject: `Cabo Hosted: ${p.name}, llegada ${date}`, html: rows.map(([k, v]) => `<p><strong>${k}:</strong> ${esc(v)}</p>`).join('') }),
-    });
-    if (res.ok) return NextResponse.json({ ok: true });
-  } catch {
-    // Falls through: the guest sees that nothing was sent.
-  }
-  return NextResponse.json({ error: 'Send failed' }, { status: 502 });
+  return sendToTeam(`Cabo Hosted: ${p.name}, llegada ${date}`, rows);
 }
