@@ -26,6 +26,10 @@
     "name": "Grand Solmar Pacific Dunes Resort, Golf & Spa"
    },
    {
+    "id": "grand-solmar-the-residences",
+    "name": "Grand Solmar The Residences"
+   },
+   {
     "id": "hard-rock-hotel-los-cabos",
     "name": "Hard Rock Hotel Los Cabos"
    },
@@ -140,10 +144,6 @@
   ],
   "places": [
    {
-    "id": "bajas-cactus-hotel-and-hostel",
-    "name": "Bajas Cactus Hotel & Hostel"
-   },
-   {
     "id": "breathless-cabo-san-lucas-resort-and-spa",
     "name": "Breathless Cabo San Lucas Resort & Spa"
    },
@@ -178,23 +178,11 @@
     "name": "Hotel Dos Mares"
    },
    {
-    "id": "hotel-maria-elena",
-    "name": "Hotel Maria Elena"
-   },
-   {
-    "id": "hotel-pericue",
-    "name": "Hotel Pericue"
-   },
-   {
     "id": "santa-fe-hotel-cabo-san-lucas",
     "name": "Hotel Santa Fe Los Cabos by Villa Group",
     "was": [
      "Santa Fe Hotel Cabo San Lucas"
     ]
-   },
-   {
-    "id": "las-margaritas-hotel",
-    "name": "Las Margaritas Hotel"
    },
    {
     "id": "los-milagros-hotel",
@@ -211,14 +199,6 @@
    {
     "id": "morgan-apart-hotel-and-residences",
     "name": "Morgan Apart-Hotel & Residences"
-   },
-   {
-    "id": "portofino-de-cabo-resort",
-    "name": "Portofino de Cabo Resort"
-   },
-   {
-    "id": "real-dorada",
-    "name": "Real Dorada"
    },
    {
     "id": "siesta-suites-cabo-san-lucas",
@@ -285,15 +265,14 @@
    },
    {
     "id": "comfort-inn-cabo-san-lucas",
-    "name": "Comfort Inn Cabo San Lucas"
+    "name": "Comfort Inn & Suites Los Cabos",
+    "was": [
+     "Comfort Inn Cabo San Lucas"
+    ]
    },
    {
     "id": "corazon-cabo-resort-and-spa",
     "name": "Corazón Cabo Resort & Spa"
-   },
-   {
-    "id": "el-ameyal",
-    "name": "El Ameyal"
    },
    {
     "id": "fairfield-inn-and-suites-cabo-san-lucas",
@@ -305,10 +284,6 @@
    {
     "id": "holiday-inn-express-cabo-san-lucas",
     "name": "Holiday Inn Express Cabo San Lucas"
-   },
-   {
-    "id": "hotel-casa-rosada",
-    "name": "Hotel Casa Rosada"
    },
    {
     "id": "kadun-hotel-boutique",
@@ -332,11 +307,10 @@
    },
    {
     "id": "medano-hotel-and-suites",
-    "name": "Médano Hotel & Suites"
-   },
-   {
-    "id": "olas-hotel-familiar",
-    "name": "Olas Hotel Familiar"
+    "name": "Médano Hotel & Suites",
+    "was": [
+     "Medano Hotel & Spa"
+    ]
    },
    {
     "id": "positano-hotel",
@@ -344,22 +318,14 @@
    },
    {
     "id": "pueblo-bonito-los-cabos-blanco",
-    "name": "Pueblo Bonito Los Cabos Blanco"
+    "name": "Pueblo Bonito Los Cabos",
+    "was": [
+     "Pueblo Bonito Los Cabos Blanco"
+    ]
    },
    {
     "id": "pueblo-bonito-rose",
     "name": "Pueblo Bonito Rosé"
-   },
-   {
-    "id": "puerto-cabos-village",
-    "name": "Puerto Cabos Village"
-   },
-   {
-    "id": "hotel-quinta-del-sol",
-    "name": "Quinta del Sol by Solmar",
-    "was": [
-     "Hotel Quinta del Sol"
-    ]
    },
    {
     "id": "riu-palace-baja-california",
@@ -413,6 +379,10 @@
     "id": "cabo-bello",
     "name": "Cabo Bello",
     "homes": true
+   },
+   {
+    "id": "el-encanto-all-inclusive-resort",
+    "name": "El Encanto All Inclusive Resort"
    },
    {
     "id": "el-tezal",
@@ -602,6 +572,10 @@
     "name": "Hampton Inn & Suites by Hilton Los Cabos"
    },
    {
+    "id": "hilton-grand-vacations-club-la-pacifica",
+    "name": "Hilton Grand Vacations Club La Pacifica Los Cabos"
+   },
+   {
     "id": "hilton-los-cabos",
     "name": "Hilton Los Cabos"
    },
@@ -628,6 +602,14 @@
    {
     "id": "solaz-a-luxury-collection-resort",
     "name": "Solaz, a Luxury Collection Resort"
+   },
+   {
+    "id": "the-club-at-solaz",
+    "name": "The Club at Solaz"
+   },
+   {
+    "id": "the-residences-at-solaz",
+    "name": "The Residences at Solaz, a Luxury Collection Resort"
    },
    {
     "id": "the-westin-resort-and-spa-los-cabos",
@@ -742,7 +724,10 @@
    },
    {
     "id": "santa-maria-hotel-and-suites",
-    "name": "Santa María Hotel & Suites"
+    "name": "Santa María Hotel & Suites",
+    "was": [
+     "Santa Maria del Cabo"
+    ]
    },
    {
     "id": "viceroy-los-cabos",
@@ -782,10 +767,6 @@
     "name": "Casa Natalia"
    },
    {
-    "id": "cielito-lindo-hotel",
-    "name": "Cielito Lindo Hotel"
-   },
-   {
     "id": "drift-san-jose",
     "name": "Drift San José"
    },
@@ -806,10 +787,6 @@
     "name": "Hotel Colli"
    },
    {
-    "id": "hotel-diana",
-    "name": "Hotel Diana"
-   },
-   {
     "id": "hotel-posada-senor-manana",
     "name": "Hotel Posada Señor Mañana"
    },
@@ -820,10 +797,6 @@
    {
     "id": "posada-terranova",
     "name": "Posada Terranova"
-   },
-   {
-    "id": "surf-hostel-the-riptide",
-    "name": "Surf Hostel The Riptide"
    },
    {
     "id": "tropicana-inn",
@@ -866,15 +839,15 @@
     "homes": true
    },
    {
-    "id": "hotel-ambar",
-    "name": "Hotel Ámbar"
-   },
-   {
     "id": "el-ganzo",
     "name": "Hotel El Ganzo",
     "was": [
      "El Ganzo"
     ]
+   },
+   {
+    "id": "hotel-ambar",
+    "name": "Hotel Ámbar"
    },
    {
     "id": "jw-marriott-los-cabos",
@@ -883,14 +856,6 @@
    {
     "id": "la-marina-inn",
     "name": "La Marina Inn"
-   },
-   {
-    "id": "la-playita-hostal",
-    "name": "La Playita Hostal"
-   },
-   {
-    "id": "mision-la-serena",
-    "name": "Misión La Serena"
    },
    {
     "id": "secrets-puerto-los-cabos",

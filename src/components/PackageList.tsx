@@ -8,7 +8,7 @@ import { packagePath } from '@/lib/routes';
 
 const places: PlaceType[] = ['hotel', 'villa', 'condo', 'yacht'];
 
-export function PackageRow({ id, lang }: { id: string; lang: Lang }) {
+export function PackageRow({ id, lang, why }: { id: string; lang: Lang; why?: string }) {
   const p = packages.find((x) => x.id === id)!;
   const t = dict[lang].packages;
   return (
@@ -16,7 +16,7 @@ export function PackageRow({ id, lang }: { id: string; lang: Lang }) {
       <Link href={packagePath(lang, p.id)} className="group grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[1fr_auto] sm:items-center">
         <div>
           <h3 className="text-2xl group-hover:text-terracotta-dark">{p.name}</h3>
-          <p className="mt-1 max-w-xl text-navy/75">{p.promise[lang]}</p>
+          <p className="mt-1 max-w-xl text-navy/75">{why ?? p.promise[lang]}</p>
           {p.needs && <p className="mt-2 text-sm text-navy/70">{t.needs[p.needs]}</p>}
         </div>
         <div className="sm:text-right">

@@ -1,7 +1,7 @@
 import type { Lang } from '@/data/packages';
 
 const en = {
-  nav: { packages: 'Packages', how: 'How it works', contact: 'Contact', legal: 'Terms & privacy' },
+  nav: { packages: 'Packages', hotels: 'Hotels & areas', how: 'How it works', contact: 'Contact', legal: 'Terms & privacy' },
   menu: 'Menu',
   cta: 'Build my stay',
   other: 'Español',
@@ -61,6 +61,25 @@ const en = {
     lead: (h: number) => (h === 0 ? 'Order any time. We confirm if same day is possible.' : h < 72 ? `Order at least ${h} hours ahead.` : `Order at least ${h / 24} days ahead.`),
     meet: 'We meet you at the lobby, front desk or an agreed spot. We do not promise to reach your room.',
     alcohol: 'Alcohol is only for guests 18 or older with ID, handed over between 8:00 AM and 10:00 PM.',
+  },
+  hotels: {
+    metaTitle: 'Hotels & Areas in Los Cabos',
+    metaDesc: 'Find your hotel, villa community or area in Los Cabos and see which arrival packages suit it.',
+    h1: 'Find your hotel',
+    intro: 'Choose where you are staying and we show the packages that work there.',
+    search: 'Search by hotel or area',
+    noMatch: 'It is not on our list yet. You can still order: type the name in the picker.',
+    noMatchLink: 'Go to the picker',
+    areaLink: (v: string) => `About ${v}`,
+    back: 'All hotels and areas',
+    picks: 'What suits a stay here',
+    allPackages: 'See all the packages',
+    list: 'Hotels and communities',
+    listNote: 'Pick yours to see its packages.',
+    homes: 'Villas and residences',
+    missing: 'Yours is not here? Type it in the picker and we check it with you.',
+    questions: 'Questions we would ask too',
+    independent: 'We are independent and have no partnership with these properties. Their names belong to their owners. We hand packages over at the lobby, front desk or an agreed spot, and a person confirms it with you first.',
   },
   how: {
     metaTitle: 'How It Works',
@@ -164,7 +183,7 @@ const en = {
 export type Dict = typeof en;
 
 const es: Dict = {
-  nav: { packages: 'Paquetes', how: 'Cómo funciona', contact: 'Contacto', legal: 'Términos y privacidad' },
+  nav: { packages: 'Paquetes', hotels: 'Hoteles y zonas', how: 'Cómo funciona', contact: 'Contacto', legal: 'Términos y privacidad' },
   menu: 'Menú',
   cta: 'Arma tu estancia',
   other: 'English',
@@ -224,6 +243,25 @@ const es: Dict = {
     lead: (h) => (h === 0 ? 'Pide en cualquier momento. Te confirmamos si se puede el mismo día.' : h < 72 ? `Pide con al menos ${h} horas de anticipación.` : `Pide con al menos ${h / 24} días de anticipación.`),
     meet: 'Te vemos en el lobby, la recepción o un punto acordado. No prometemos llegar hasta tu habitación.',
     alcohol: 'El alcohol es solo para mayores de 18 años con identificación y se entrega de 8:00 a 22:00.',
+  },
+  hotels: {
+    metaTitle: 'Hoteles y zonas de Los Cabos',
+    metaDesc: 'Encuentra tu hotel, comunidad de villas o zona en Los Cabos y mira qué paquetes de llegada te sirven.',
+    h1: 'Encuentra tu hotel',
+    intro: 'Elige dónde te quedas y te mostramos los paquetes que funcionan ahí.',
+    search: 'Busca por hotel o zona',
+    noMatch: 'Todavía no está en nuestra lista. También puedes pedir: escribe el nombre en el selector.',
+    noMatchLink: 'Ir al selector',
+    areaLink: (v) => `Sobre ${v}`,
+    back: 'Todos los hoteles y zonas',
+    picks: 'Lo que va bien con una estancia aquí',
+    allPackages: 'Ver todos los paquetes',
+    list: 'Hoteles y comunidades',
+    listNote: 'Elige el tuyo para ver sus paquetes.',
+    homes: 'Villas y residencias',
+    missing: '¿No está el tuyo? Escríbelo en el selector y lo revisamos contigo.',
+    questions: 'Lo que nosotros también preguntaríamos',
+    independent: 'Somos independientes y no tenemos alianza con estas propiedades. Sus nombres son de sus dueños. Entregamos en el lobby, la recepción o un punto acordado, y antes una persona te lo confirma.',
   },
   how: {
     metaTitle: 'Cómo funciona',
