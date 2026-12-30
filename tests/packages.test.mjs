@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { areas } from '../src/data/areas.ts';
 import { earliestDate, fits, getPackage, packages, quote, recommend } from '../src/data/packages.ts';
 
 // Totals approved by the owner on 2026-12-29 (package plus drop-off; per bag for Welcome Bags).
@@ -63,6 +64,7 @@ test('lead time counts from Los Cabos time', () => {
 test('titles leave the sister sites their searches', () => {
   const reserved = /deliver|grocer|alcohol|\bice\b|flower|\bcake|restaurant|stocking|shopper|proposal|bachelorette|anniversary|\branch\b|pharmac|doctor|\biv\b|domicilio|súper|farmacia|médico/i;
   for (const p of packages) for (const l of ['en', 'es']) assert.doesNotMatch(p.title[l], reserved);
+  for (const a of areas) for (const l of ['en', 'es']) for (const s of [a.title[l], a.h1[l], a.name[l]]) assert.doesNotMatch(s, reserved);
   const dict = readFileSync(new URL('../src/i18n/dict.ts', import.meta.url), 'utf8');
   for (const [, title] of dict.matchAll(/(?:metaTitle|h1): '([^']+)'/g)) assert.doesNotMatch(title, reserved);
 });
@@ -87,6 +89,15 @@ test('packages that cannot be ready by the arrival date are not offered', () => 
 test('the list of places has unique ids', () => {
   const zones = JSON.parse(readFileSync(new URL('../src/data/places.json', import.meta.url), 'utf8'));
   const ids = zones.flatMap((z) => z.places.map((p) => p.id));
-  assert.equal(ids.length, 154);
-  assert.equal(new Set(ids).size, 154);
+  assert.equal(ids.length, 159);
+  assert.equal(new Set(ids).size, 159);
+});
+
+test('every zone has one area page, with packages that work for its places', () => {
+  const zones = JSON.parse(readFileSync(new URL('../src/data/places.json', import.meta.url), 'utf8'));
+  assert.deepEqual(areas.flatMap((a) => a.zones).sort(), zones.map((z) => z.id).sort());
+  for (const l of ['en', 'es']) for (const k of ['slug', 'title', 'metaDesc', 'intro']) assert.equal(new Set(areas.map((a) => a[k][l])).size, areas.length);
+  for (const a of areas) for (const p of a.picks) assert.ok(getPackage(p.id), p.id);
+  // Something for a plain hotel room everywhere.
+  for (const a of areas) assert.ok(a.picks.some((p) => fits(getPackage(p.id), 'hotel') === 'yes'), a.id);
 });

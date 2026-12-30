@@ -1,13 +1,16 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
+import PlaceDirectory, { PlaceLinks } from '@/components/PlaceDirectory';
 import StayPicker from '@/components/StayPicker';
 import PackageChooser from '@/components/PackageChooser';
 import PackageList, { PackageRow } from '@/components/PackageList';
 import RequestForm from '@/components/RequestForm';
 import { siblings, site } from '@/config/site';
+import { areas, type Area } from '@/data/areas';
 import { getPackage, packages, type Lang } from '@/data/packages';
 import { dict } from '@/i18n/dict';
-import { routes } from '@/lib/routes';
+import { areaPlaces } from '@/lib/places';
+import { areaPath, routes } from '@/lib/routes';
 import { waLink } from '@/lib/whatsapp';
 
 type P = { lang: Lang };
@@ -63,6 +66,46 @@ export function Packages({ lang }: P) {
       <Head title={t.h1} intro={t.intro} />
       <div className="mt-10"><PackageList lang={lang} /></div>
       <p className="mt-14 text-navy/80">{t.celebrations} <a href={siblings.celebrations} className="font-semibold text-terracotta-dark underline underline-offset-4">{t.celebrationsLink}</a></p>
+    </div>
+  );
+}
+
+export function Hotels({ lang }: P) {
+  const t = dict[lang].hotels;
+  return (
+    <div className="section">
+      <Head title={t.h1} intro={t.intro} />
+      <PlaceDirectory lang={lang} groups={areas.map((a) => ({ id: a.id, name: a.name[lang], href: areaPath(lang, a), places: areaPlaces(a) }))} />
+      <p className="mt-14 max-w-2xl text-sm text-navy/80">{t.independent}</p>
+    </div>
+  );
+}
+
+export function AreaPage({ lang, area }: P & { area: Area }) {
+  const t = dict[lang].hotels;
+  const places = areaPlaces(area);
+  const homes = places.filter((p) => p.type !== 'hotel');
+  return (
+    <div className="section">
+      <Link href={routes.hotels[lang]} className="text-sm underline underline-offset-4">{t.back}</Link>
+      <div className="mt-5"><Head title={area.h1[lang]} intro={area.intro[lang]} /></div>
+      <section className="mt-14">
+        <h2 className="text-3xl">{t.list}</h2>
+        <p className="mt-2 text-navy/80">{t.listNote}</p>
+        <div className="mt-5"><PlaceLinks lang={lang} places={places.filter((p) => p.type === 'hotel')} /></div>
+        {homes.length > 0 && <><h3 className="mt-8 text-xl">{t.homes}</h3><div className="mt-3"><PlaceLinks lang={lang} places={homes} /></div></>}
+        <p className="mt-6 text-navy/80">{t.missing} <Link href={routes.home[lang]} className="font-semibold text-terracotta-dark underline underline-offset-4">{t.noMatchLink}</Link></p>
+      </section>
+      <section className="mt-16">
+        <h2 className="text-3xl">{t.picks}</h2>
+        <ul className="mt-4 divide-y divide-navy/15 border-y border-navy/15">{area.picks.map((p) => <PackageRow key={p.id} id={p.id} lang={lang} why={p.why[lang]} />)}</ul>
+        <Link href={routes.packages[lang]} className="btn-outline mt-8">{t.allPackages}</Link>
+      </section>
+      <section className="mt-16 max-w-2xl">
+        <h2 className="text-3xl">{t.questions}</h2>
+        <dl className="mt-6 space-y-7">{area.questions.map((x) => <div key={x.q.en}><dt className="text-lg font-semibold">{x.q[lang]}</dt><dd className="mt-1 leading-7 text-navy/80">{x.a[lang]}</dd></div>)}</dl>
+      </section>
+      <p className="mt-14 max-w-2xl text-sm text-navy/80">{t.independent}</p>
     </div>
   );
 }
