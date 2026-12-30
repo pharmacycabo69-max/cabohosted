@@ -9,7 +9,7 @@ export default function MobileMenu({ label, children }: { label: string; childre
   const path = usePathname();
   useEffect(() => { if (ref.current) ref.current.open = false; }, [path]);
   return (
-    <details ref={ref} className="relative lg:hidden">
+    <details ref={ref} className="relative xl:hidden">
       <summary className="cursor-pointer list-none rounded-full border border-navy px-4 py-2.5 text-sm">{label}</summary>
       <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white p-3 shadow-lg">{children}</div>
     </details>

@@ -7,7 +7,7 @@ import { waLink } from '@/lib/whatsapp';
 import LangSwitch from './LangSwitch';
 import MobileMenu from './MobileMenu';
 
-const links = ['packages', 'hotels', 'how', 'contact'] as const;
+const links = ['packages', 'hotels', 'groups', 'partners', 'how', 'contact'] as const;
 
 export function Header({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -15,7 +15,7 @@ export function Header({ lang }: { lang: Lang }) {
     <header className="sticky top-0 z-40 border-b border-navy/10 bg-sand/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link href={routes.home[lang]} className="font-serif text-xl font-semibold">{site.name}</Link>
-        <nav className="hidden items-center gap-7 text-sm lg:flex">
+        <nav className="hidden items-center gap-6 text-sm xl:flex">
           {links.map((k) => <Link key={k} href={routes[k][lang]} className="hover:text-terracotta-dark">{t.nav[k]}</Link>)}
           <LangSwitch lang={lang} />
           <Link href={routes.build[lang]} className="btn-primary !py-2.5">{t.cta}</Link>

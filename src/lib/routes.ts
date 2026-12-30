@@ -5,6 +5,8 @@ export const routes = {
   home: { en: '/', es: '/es' },
   packages: { en: '/packages', es: '/es/paquetes' },
   hotels: { en: '/hotels', es: '/es/hoteles' },
+  groups: { en: '/groups', es: '/es/grupos' },
+  partners: { en: '/partners', es: '/es/socios' },
   how: { en: '/how-it-works', es: '/es/como-funciona' },
   contact: { en: '/contact', es: '/es/contacto' },
   build: { en: '/build', es: '/es/arma-tu-estancia' },
