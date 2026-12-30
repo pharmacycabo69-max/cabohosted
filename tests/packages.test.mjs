@@ -89,8 +89,8 @@ test('packages that cannot be ready by the arrival date are not offered', () => 
 test('the list of places has unique ids', () => {
   const zones = JSON.parse(readFileSync(new URL('../src/data/places.json', import.meta.url), 'utf8'));
   const ids = zones.flatMap((z) => z.places.map((p) => p.id));
-  assert.equal(ids.length, 159);
-  assert.equal(new Set(ids).size, 159);
+  assert.equal(ids.length, 143);
+  assert.equal(new Set(ids).size, 143);
 });
 
 test('every zone has one area page, with packages that work for its places', () => {

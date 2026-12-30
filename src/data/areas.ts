@@ -117,7 +117,7 @@ export const areas: Area[] = [
       { id: 'mid-stay-refresh', why: tx('For longer stays in a residence with a kitchen.', 'Para estancias largas en una residencia con cocina.') },
     ],
     questions: [
-      { q: tx('Is my resort too far out?', '¿Mi resort está demasiado lejos?'), a: tx('Send the request with your resort and date. A person confirms whether we can do it and the full total before you pay.', 'Manda la solicitud con tu resort y fecha. Una persona confirma si podemos y el total completo antes de que pagues.') },
+      { q: tx('Is my resort too far out?', '¿Mi resort está demasiado lejos?'), a: tx('No. We come out to Diamante and Quivira too. A person confirms the time, the place and the full total before you pay.', 'No. También vamos a Diamante y Quivira. Una persona te confirma la hora, el punto y el total completo antes de que pagues.') },
       { q: tx('Solmar and Pueblo Bonito have several properties. Which one do I pick?', 'Solmar y Pueblo Bonito tienen varias propiedades. ¿Cuál elijo?'), a: tx('Use the full name on your reservation. Some are on this side and others are at Médano Beach, so the right one saves a wrong trip.', 'Usa el nombre completo de tu reservación. Unas están de este lado y otras en Playa El Médano, así evitamos ir a la equivocada.') },
     ],
   },
