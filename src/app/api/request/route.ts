@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
-import { earliestDate, fits, getPackage, quote, type Answer, type PlaceType } from '@/data/packages';
+import { earliestDate, fits, getPackage, quote, type Answer, type Audience, type PlaceType } from '@/data/packages';
+import { getPlace } from '@/lib/places';
 
 const esc = (s: unknown) => String(s ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]!);
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const PLACE_ES: Record<PlaceType, string> = { hotel: 'hotel', villa: 'villa', condo: 'condo', yacht: 'yate' };
+const GROUP_ES: Record<Audience, string> = { couple: 'Pareja', family: 'Familia', friends: 'Amigos', wedding: 'Grupo de boda', business: 'Negocios' };
 const bad = (error: string) => NextResponse.json({ error }, { status: 400 });
 
 export async function POST(req: Request) {
@@ -11,18 +14,20 @@ export async function POST(req: Request) {
   if (b.company) return NextResponse.json({ ok: true }); // honeypot
 
   const p = getPackage(text(b.packageId, 40));
-  const place = text(b.place, 120);
+  const known = getPlace(text(b.placeId, 100));
+  const place = known?.name ?? text(b.place, 120);
+  const placeType = known?.type ?? (b.placeType as PlaceType);
   const name = text(b.name, 120);
   const phone = text(b.phone, 25);
   const date = text(b.date, 10);
   if (!p || !place || !name || phone.replace(/\D/g, '').length < 8) return bad('fields');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || date < earliestDate(p)) return bad('date');
-  if (!['couple', 'family', 'friends', 'wedding', 'business'].includes(b.group)) return bad('group');
+  if (typeof b.group !== 'string' || !Object.hasOwn(GROUP_ES, b.group)) return bad('group');
 
   // The page's rules and totals are never trusted: both are worked out again here.
   const answer: Answer | undefined = ['yes', 'no', 'unsure'].includes(b.answer) ? b.answer : undefined;
   if (p.needs && !answer) return bad('answer');
-  if (fits(p, b.placeType as PlaceType, p.needs ? { [p.needs]: answer } : {}) === 'no') return bad('fit');
+  if (fits(p, placeType, p.needs ? { [p.needs]: answer } : {}) === 'no') return bad('fit');
   const q = quote(p, text(b.sizeId, 20), b.alcoholFree === true, p.minUnits ? Number(b.units) : 1);
   if (!q) return bad('size');
   if (q.hasAlcohol && b.adult !== true) return bad('adult');
@@ -36,9 +41,9 @@ export async function POST(req: Request) {
     ['Contenido', q.items.map((i) => `${i.qty} × ${i.name.es}`).join('; ')],
     ['Extras por cotizar', extras.join(', ') || 'Ninguno'],
     ['Total', `Paquete $${q.subtotal} + entrega $${q.handoff} = $${q.total} USD, sin extras`],
-    ['Lugar', `${place} (${b.placeType})`],
+    ['Lugar', known ? `${place}, ${known.zone.es}` : `${place} (${PLACE_ES[placeType]}). No está en la lista: confirmar`],
     ...(p.needs ? [[p.needs === 'kitchen' ? '¿Tiene cocina?' : '¿Tiene refrigerador?', { yes: 'Sí', no: 'No', unsure: 'No sabe: confirmar' }[answer!]] as [string, string]] : []),
-    ['Llegada', date], ['Grupo', b.group], ['Reservación', name], ['WhatsApp', phone],
+    ['Llegada', date], ['Grupo', GROUP_ES[b.group as Audience]], ['Reservación', name], ['WhatsApp', phone],
     ['Notas', text(b.notes, 2000) || 'Ninguna'], ['Idioma', b.lang === 'es' ? 'Español' : 'Inglés'],
   ];
 

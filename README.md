@@ -15,6 +15,7 @@ npm run lint    # types
 | What | Where |
 |---|---|
 | Packages, contents, sizes, prices, drop-off fee and rules | `src/data/packages.ts` |
+| Hotels, villas and zones in the picker | `src/data/places.json` |
 | Interface text in both languages | `src/i18n/dict.ts` |
 | WhatsApp, email, sister sites | `src/config/site.ts` |
 | Paths in both languages | `src/lib/routes.ts` |
@@ -24,7 +25,7 @@ This repository is public. Never commit product costs, packing costs or margins.
 `tests/packages.test.mjs` holds the totals the owner approved. If a price changes with approval, change it in both files.
 
 ## Request form
-`POST /api/request` checks the order again, works out the total and emails it through Resend. It needs `RESEND_API_KEY`, `REQUEST_TO_EMAIL` and `REQUEST_FROM_EMAIL`. Without them the guest is told that nothing was sent.
+`POST /api/request` checks the order again, works out the total and emails it through Resend. It needs `RESEND_API_KEY`, `REQUEST_TO_EMAIL` and `REQUEST_FROM_EMAIL`. Without them the guest is told that the form could not send it, and can pass the same request on by WhatsApp.
 
 ## Launch
 Production shows `public/coming-soon.html`; previews and local runs show the real site. To launch, with the owner's approval:
