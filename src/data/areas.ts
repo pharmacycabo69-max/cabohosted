@@ -68,6 +68,7 @@ export const areas: Area[] = [
       { id: 'minibar-swap', why: tx('If your room has a fridge and little in it.', 'Si tu cuarto tiene refrigerador y casi nada adentro.') },
     ],
     questions: [
+      { q: tx('Can I collect it myself by the marina?', '¿Puedo recogerlo yo en la marina?'), a: tx('Yes. Choose “Marina pickup point” in your request. It is RMC Pharmacy, a pharmacy in our group, at Mercado Marina 11, open 24 hours. Wait for a person to confirm your package is ready before you go.', 'Sí. Elige «Punto de entrega en la marina» en tu solicitud. Es RMC Pharmacy, una farmacia de nuestro grupo, en Mercado Marina 11, abierta las 24 horas. Antes de ir, espera a que una persona te confirme que tu paquete está listo.') },
       { q: tx('Can I get Boat Day at the dock?', '¿Me pueden dar el Boat Day en el muelle?'), a: tx('Give us the marina, the name of the boat and your boarding time. A person confirms whether the dock works or whether we meet at your hotel.', 'Danos la marina, el nombre del barco y la hora de abordaje. Una persona confirma si se puede en el muelle o si nos vemos en tu hotel.') },
       { q: tx('I rented a house in Pedregal. Is that different?', 'Renté una casa en Pedregal. ¿Cambia algo?'), a: tx('Yes. It is a gated community, so we need the name on the rental and someone who can authorize the entry. With a kitchen, First Morning and Settle In also work.', 'Sí. Es una comunidad con acceso controlado: necesitamos el nombre de la reservación y alguien que autorice la entrada. Si hay cocina, también te sirven First Morning y Settle In.') },
     ],
@@ -108,7 +109,7 @@ export const areas: Area[] = [
   {
     id: 'pacific', slug: tx('pacific-side', 'lado-pacifico'), name: tx('Pacific Side', 'Lado Pacífico'), zones: ['pacifico-sunset', 'diamante-quivira'],
     title: tx('Cabo Pacific Side Resorts: Arrival Packages', 'Resorts del Lado Pacífico de Cabo: paquetes de llegada'),
-    metaDesc: tx('Sunset Beach, Quivira, Diamante and the resorts on the Pacific: find yours and the packages that suit staying in.', 'Sunset Beach, Quivira, Diamante y los resorts del Pacífico: encuentra el tuyo y los paquetes para quedarse en casa.'),
+    metaDesc: tx('Sunset Beach, Quivira, Diamante and the resorts on the Pacific: find yours and the packages that suit staying in.', 'Sunset Beach, Quivira, Diamante y los resorts del Pacífico: encuentra el tuyo y los paquetes para quien prefiere no salir.'),
     h1: tx('Staying on the Pacific side', 'Tu estancia en el Lado Pacífico'),
     intro: tx('Big sunsets, golf and wide open beach. The surf is strong on this side, so ask your resort before you swim. Many resorts are well out of town, and guests tend to stay in.', 'Grandes atardeceres, golf y playa abierta. De este lado el mar es fuerte: pregunta a tu resort antes de meterte. Muchos resorts están lejos del centro y la gente suele quedarse ahí.'),
     picks: [

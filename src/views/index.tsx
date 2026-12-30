@@ -6,12 +6,13 @@ import PackageChooser from '@/components/PackageChooser';
 import PackageList, { PackageRow } from '@/components/PackageList';
 import PartnerForm from '@/components/PartnerForm';
 import RequestForm from '@/components/RequestForm';
-import { siblings, site } from '@/config/site';
+import JsonLd, { crumbs, product } from '@/components/JsonLd';
+import { marinaPickup, siblings, site } from '@/config/site';
 import { areas, type Area } from '@/data/areas';
 import { getPackage, packages, quote, type Lang } from '@/data/packages';
 import { dict } from '@/i18n/dict';
 import { areaPlaces } from '@/lib/places';
-import { areaPath, routes } from '@/lib/routes';
+import { areaPath, packagePath, routes } from '@/lib/routes';
 import { waLink } from '@/lib/whatsapp';
 
 type P = { lang: Lang };
@@ -88,6 +89,7 @@ export function AreaPage({ lang, area }: P & { area: Area }) {
   const homes = places.filter((p) => p.type !== 'hotel');
   return (
     <div className="section">
+      <JsonLd data={crumbs([[dict[lang].nav.hotels, routes.hotels[lang]], [area.name[lang], areaPath(lang, area)]])} />
       <Link href={routes.hotels[lang]} className="text-sm underline underline-offset-4">{t.back}</Link>
       <div className="mt-5"><Head title={area.h1[lang]} intro={area.intro[lang]} /></div>
       <section className="mt-14">
@@ -173,6 +175,8 @@ export function PackagePage({ lang, id }: P & { id: string }) {
   const t = dict[lang];
   return (
     <div className="section">
+      <JsonLd data={crumbs([[t.nav.packages, routes.packages[lang]], [p.name, packagePath(lang, id)]])} />
+      <JsonLd data={product(p, lang)} />
       <Link href={routes.packages[lang]} className="text-sm underline underline-offset-4">{t.detail.back}</Link>
       <div className="mt-5"><Head title={p.id === 'room-ready' || p.id === 'welcome-bags' ? p.title[lang] : p.name} intro={`${p.promise[lang]} ${p.description[lang]}`} /></div>
       <div className="mt-10"><PackageChooser id={p.id} lang={lang} /></div>
@@ -199,6 +203,10 @@ export function How({ lang }: P) {
       <div className="mt-12"><Steps steps={t.steps} /></div>
       <h2 className="mt-16 text-3xl">{t.rulesTitle}</h2>
       <ul className="mt-5 max-w-2xl divide-y divide-navy/15 border-y border-navy/15">{t.rules.map((r) => <li key={r} className="py-4">{r}</li>)}</ul>
+      <section className="mt-16 max-w-2xl">
+        <h2 className="text-3xl">{dict[lang].marina.name}</h2>
+        <p className="mt-3 leading-7 text-navy/80">{dict[lang].marina.body} <a href={marinaPickup.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-terracotta-dark underline underline-offset-4">{dict[lang].marina.map}</a></p>
+      </section>
       <Link href={routes.build[lang]} className="btn-primary mt-10">{dict[lang].cta}</Link>
     </div>
   );
@@ -238,6 +246,16 @@ export function Legal({ lang }: P) {
       <h1 className="text-4xl">{t.h1}</h1>
       {t.sections.map(([h, body]) => <section key={h} className="mt-8"><h2 className="text-2xl">{h}</h2><p className="mt-2 leading-7 text-navy/80">{body}</p></section>)}
     </article>
+  );
+}
+
+export function NotFound({ lang }: P) {
+  const t = dict[lang].notFound;
+  return (
+    <div className="section">
+      <Head title={t.title} intro={t.body} />
+      <Link href={routes.home[lang]} className="btn-primary mt-8">{t.link}</Link>
+    </div>
   );
 }
 

@@ -23,6 +23,12 @@ export const site: {
 /** Keep every page out of search engines until launch. */
 export const INDEXABLE = false;
 
+/**
+ * Where a guest can collect a package, confirmed by the owner on 2026-12-30. It is a store of
+ * RMC Pharmacy, not our address: never use it in structured data or as Cabo Hosted's location.
+ */
+export const marinaPickup = { address: 'RMC Pharmacy, Mercado Marina 11, Cabo San Lucas', mapsUrl: 'https://maps.app.goo.gl/hC9a9RiRt451juuG6' };
+
 export const siblings = {
   celebrations: 'https://www.cabosurprise.com',
   health: 'https://www.rmcpharmacy.com',
