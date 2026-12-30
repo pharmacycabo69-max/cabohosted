@@ -1,19 +1,13 @@
 import type { Metadata } from 'next';
-import { site } from '@/config/site';
+import { INDEXABLE, site } from '@/config/site';
+import type { Lang } from '@/data/packages';
 
-export function pageMeta(title: string, description: string, path: string, keywords?: string[]): Metadata {
+export function pageMeta(lang: Lang, paths: Record<Lang, string>, title: string, description: string, index = true): Metadata {
   return {
-    title,
+    title: title.startsWith(site.name) ? { absolute: title } : title,
     description,
-    keywords,
-    alternates: { canonical: path },
-    openGraph: {
-      title: `${title} | ${site.name}`,
-      description,
-      url: `${site.url}${path}`,
-      siteName: site.name,
-      type: 'website',
-      images: [{ url: '/photos/og.jpg', width: 1200, height: 630 }],
-    },
+    robots: INDEXABLE && index ? undefined : { index: false, follow: INDEXABLE },
+    alternates: { canonical: paths[lang], languages: { en: paths.en, es: paths.es, 'x-default': paths.en } },
+    openGraph: { title: title.startsWith(site.name) ? title : `${title} | ${site.name}`, description, url: paths[lang], siteName: site.name, type: 'website', locale: lang === 'es' ? 'es_MX' : 'en_US' },
   };
 }

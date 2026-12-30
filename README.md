@@ -1,60 +1,34 @@
 # Cabo Hosted
 
-Next.js 15 (App Router) + TypeScript + Tailwind. Deploys to Vercel.
+Packages for a stay in Los Cabos. Next.js 15 (App Router), TypeScript and Tailwind, deployed on Vercel. English lives at `/`, Spanish at `/es`.
 
 ## Run
 ```bash
 npm install
-cp .env.example .env.local   # add RESEND_API_KEY
+cp .env.example .env.local
 npm run dev
+npm test        # approved totals, rules and reserved search terms
+npm run lint    # types
 ```
 
 ## Edit content
-Everything editable (phone, WhatsApp number, prices, WhatsApp messages, copy for services) lives in `src/config/site.ts`.
-WhatsApp number and display phone are already set there.
-
-## Photos
-All photos listed below are already in `public/photos/` (some are AI-generated placeholders; replace any file keeping the same name). If a file is missing, a branded placeholder shows the expected filename.
-
-| File | Notes |
+| What | Where |
 |---|---|
-| `bundle-girls-trip.jpg` | 4:3 landscape, min 1200x900 |
-| `bundle-proposal.jpg` | 4:3 landscape, min 1200x900 |
-| `bundle-welcome.jpg` | 4:3 landscape, min 1200x900 |
-| `celebrations-cake.jpg` | 4:3 landscape, min 1200x900 |
-| `celebrations-decor.jpg` | 4:3 landscape, min 1200x900 |
-| `celebrations-flowers.jpg` | 4:3 landscape, min 1200x900 |
-| `celebrations-surprise.jpg` | 4:3 landscape, min 1200x900 |
-| `events-birthday.jpg` | 4:3 landscape, min 1200x900 |
-| `events-mexican-night.jpg` | 4:3 landscape, min 1200x900 |
-| `events-photo.jpg` | 4:3 landscape, min 1200x900 |
-| `events-quince.jpg` | 4:3 landscape, min 1200x900 |
-| `events-ranch.jpg` | Events page, Rancho McCoy overview (4:3) |
-| `events-wedding.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-bartender.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-chef.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-kids.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-mariachi.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-massage.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-nurse.jpg` | 4:3 landscape, min 1200x900 |
-| `experiences-photographer.jpg` | 4:3 landscape, min 1200x900 |
-| `health-doctor.jpg` | 4:3 landscape, min 1200x900 |
-| `health-iv.jpg` | 4:3 landscape, min 1200x900 |
-| `health-labs.jpg` | 4:3 landscape, min 1200x900 |
-| `health-pharmacy.jpg` | 4:3 landscape, min 1200x900 |
-| `health-video.jpg` | 4:3 landscape, min 1200x900 |
-| `hero.jpg` | Home hero, wide villa terrace/ocean (min 2400x1400) |
-| `og.jpg` | Social share image (1200x630) |
-| `pillar-celebrations.jpg` | 4:3 landscape, min 1200x900 |
-| `pillar-events.jpg` | 4:3 landscape, min 1200x900 |
-| `pillar-experiences.jpg` | 4:3 landscape, min 1200x900 |
-| `pillar-health.jpg` | 4:3 landscape, min 1200x900 |
-| `proposal-beach.jpg` | 4:3 landscape, min 1200x900 |
-| `proposal-ranch.jpg` | 4:3 landscape, min 1200x900 |
-| `proposal-villa.jpg` | 4:3 landscape, min 1200x900 |
+| Packages, contents, sizes, prices, drop-off fee and rules | `src/data/packages.ts` |
+| Interface text in both languages | `src/i18n/dict.ts` |
+| WhatsApp, email, sister sites | `src/config/site.ts` |
+| Paths in both languages | `src/lib/routes.ts` |
+
+This repository is public. Never commit product costs, packing costs or margins.
+
+`tests/packages.test.mjs` holds the totals the owner approved. If a price changes with approval, change it in both files.
 
 ## Request form
-`POST /api/request` emails submissions via Resend. Set `RESEND_API_KEY`, `REQUEST_TO_EMAIL`, `REQUEST_FROM_EMAIL` in Vercel env vars.
+`POST /api/request` checks the order again, works out the total and emails it through Resend. It needs `RESEND_API_KEY`, `REQUEST_TO_EMAIL` and `REQUEST_FROM_EMAIL`. Without them the guest is told that nothing was sent.
 
-## Spanish later
-UI strings are in `src/i18n/en.ts`; add `es.ts` with the same shape.
+## Launch
+Production shows `public/coming-soon.html`; previews and local runs show the real site. To launch, with the owner's approval:
+1. Remove `rewrites` from `next.config.mjs`.
+2. Set `INDEXABLE` to `true` in `src/config/site.ts`.
+
+The files in `public/photos/` belong to the previous site and no page uses them. Some are generated images, so do not present them as real places or products.

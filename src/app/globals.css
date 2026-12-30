@@ -4,15 +4,16 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { @apply bg-sand text-navy font-sans antialiased; }
   h1, h2, h3 { @apply font-serif; }
 }
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors; }
-  .btn-primary { @apply btn bg-terracotta text-white hover:bg-terracotta-dark; }
+  .btn-primary { @apply btn bg-terracotta-dark text-white hover:bg-navy-light; }
   .btn-outline { @apply btn border border-navy text-navy hover:bg-navy hover:text-white; }
-  .btn-light { @apply btn bg-white text-navy hover:bg-sand; }
   .section { @apply mx-auto max-w-6xl px-5 py-16 sm:py-20; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-terracotta; }
+  .field { @apply block w-full rounded-lg border border-navy/50 bg-white px-4 py-3 text-base font-normal; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .field:focus-visible { @apply outline outline-2 outline-offset-2 outline-terracotta; }
 }
