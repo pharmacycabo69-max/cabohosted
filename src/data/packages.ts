@@ -42,6 +42,8 @@ export type Package = {
 
 export const HANDOFF_FEE = 35;
 export const FREE_HANDOFF_FROM = 200;
+/** Collecting at the marina pickup point instead of a drop-off. */
+export const PICKUP_FEE = 0;
 export const ALCOHOL_HOURS = '8:00 AM – 10:00 PM';
 
 const tx = (en: string, es: string): Text => ({ en, es });
@@ -138,7 +140,7 @@ export const packages: Package[] = [
   {
     id: 'late-landing', name: 'Late Landing', line: 'hotel',
     promise: tx('A light dinner is waiting, however late you land.', 'Una cena ligera te espera, aunque llegues tarde.'),
-    description: tx('Salads, turkey, pita, cheese, fruit and water for the night the kitchen is closed.', 'Ensaladas, pavo, pan pita, queso, fruta y agua para la noche en que ya no hay cocina.'),
+    description: tx('Salads, turkey, pita, cheese, fruit and water for the night the kitchen is closed.', 'Ensaladas, pavo, pan pita, queso, fruta y agua para cuando la cocina del hotel ya cerró.'),
     title: tx('Late Landing: A Light Arrival Dinner Kit in Cabo', 'Late Landing: cena ligera para llegar tarde a Cabo'),
     places: ['hotel', 'villa', 'condo'], audiences: ['couple', 'family', 'friends', 'business'], leadHours: 24,
     sizes: [
@@ -228,7 +230,7 @@ export const packages: Package[] = [
     id: 'boat-day', name: 'Boat Day', line: 'group',
     promise: tx('Step on board with your hands free.', 'Sube a bordo con las manos libres.'),
     description: tx('Drinks, water, ice, snacks and sunscreen for a day on the water.', 'Bebidas, agua, hielo, botanas y protector solar para un día en el mar.'),
-    title: tx('Cabo Boat Day Kit for Six', 'Kit para un día en bote en Cabo para seis'),
+    title: tx('Cabo Boat Day Kit for Six', 'Kit para un día en barco en Cabo, para seis'),
     places: ['hotel', 'villa', 'condo', 'yacht'], audiences: ['friends', 'family', 'wedding'], leadHours: 24,
     sizes: [
       { id: '6', label: people(6), price: 124, items: [corona(12), lacroix(8), water1L(12), ice(3), cups(20), chips(3), peanuts(2), spf(1)],
@@ -251,7 +253,7 @@ export const packages: Package[] = [
   },
   {
     id: 'settle-in', name: 'Settle In', line: 'villa',
-    promise: tx('Open the kitchen and find it lived in.', 'Abre la cocina y encuéntrala lista para vivir.'),
+    promise: tx('Open the kitchen and find it lived in.', 'Abre la cocina y encuentra todo en su lugar.'),
     description: tx('Kitchen and home basics to start a stay of seven nights or more.', 'Básicos de cocina y casa para empezar una estancia de siete noches o más.'),
     title: tx('Settle In: Basics for a Week or More in Cabo', 'Settle In: básicos para una semana o más en Cabo'),
     places: ['hotel', 'villa', 'condo'], audiences: ['family', 'friends', 'business'], needs: 'kitchen', leadHours: 48,
@@ -315,14 +317,14 @@ export function recommend(stay: { type: PlaceType; group: Audience; date: string
 export type Quote = { unit: number; units: number; subtotal: number; handoff: number; total: number; hasAlcohol: boolean; items: Item[]; size: Size };
 
 /** The only place a total is calculated. The page and the server both use it. */
-export function quote(p: Package, sizeId: string, alcoholFree: boolean, units = 1): Quote | null {
+export function quote(p: Package, sizeId: string, alcoholFree: boolean, units = 1, pickup = false): Quote | null {
   const size = p.sizes.find((s) => s.id === sizeId);
   const min = p.minUnits ?? 1;
   const max = p.minUnits ? 500 : 1;
   if (!size || !Number.isInteger(units) || units < min || units > max) return null;
   const version = alcoholFree && size.alcoholFree ? size.alcoholFree : size;
   const subtotal = version.price * units;
-  const handoff = subtotal >= FREE_HANDOFF_FROM ? 0 : HANDOFF_FEE;
+  const handoff = pickup ? PICKUP_FEE : subtotal >= FREE_HANDOFF_FROM ? 0 : HANDOFF_FEE;
   return { unit: version.price, units, subtotal, handoff, total: subtotal + handoff, hasAlcohol: version === size && !!size.alcoholFree, items: version.items, size };
 }
 

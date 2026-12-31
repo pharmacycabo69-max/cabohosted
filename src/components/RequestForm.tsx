@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { earliestDate, fits, getPackage, packages, quote, type Answer, type Audience, type Lang } from '@/data/packages';
+import { marinaPickup } from '@/config/site';
 import { dict } from '@/i18n/dict';
 import { loadStay, saveStay, type Stay } from '@/lib/stay';
 import { waLink } from '@/lib/whatsapp';
@@ -21,6 +22,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
   const [sizeId, setSize] = useState(params.get('size') ?? '');
   const [free, setFree] = useState(params.get('version') === 'alcohol-free');
   const [unitsText, setUnits] = useState(params.get('units') ?? '');
+  const [pickup, setPickup] = useState(false);
   const [waText, setWaText] = useState('');
   const [waOpened, setWaOpened] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid'>('idle');
@@ -35,7 +37,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
 
   const size = p && (p.sizes.find((s) => s.id === sizeId) ?? p.sizes[0]);
   const units = p?.minUnits ? Number(unitsText || p.minUnits) : 1;
-  const q = p && size ? quote(p, size.id, free, units) : null;
+  const q = p && size ? quote(p, size.id, free, units, pickup) : null;
   const fit = p && place ? fits(p, place, p.needs && answer ? { [p.needs]: answer } : {}) : 'yes';
   const min = p ? earliestDate(p) : undefined;
   const early = !!(min && date && date < min);
@@ -57,6 +59,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
       `${t.places[place]}: ${stay.place.trim()}`,
       ...(p.needs && answer ? [`${b[p.needs]} ${b.answers[answer]}`] : []),
       `${b.date}: ${date}`,
+      ...(pickup ? [`${b.handover} ${t.marina.name}`] : []),
       ...(group ? [`${b.group} ${b.groups[group]}`] : []),
       `${b.name}: ${text('name')}`,
       ...(text('notes') ? [`${b.notes}: ${text('notes')}`] : []),
@@ -66,7 +69,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          lang, placeType: place, place: stay.place.trim(), placeId: stay.placeId, date, group, packageId: p.id, sizeId: size.id, alcoholFree: free, units,
+          lang, placeType: place, place: stay.place.trim(), placeId: stay.placeId, date, group, packageId: p.id, sizeId: size.id, alcoholFree: free, units, pickup,
           answer: p.needs ? answer : undefined, extras: f.getAll('extras'), adult: f.get('adult') === 'on',
           name: text('name'), phone: text('phone'), notes: text('notes'), company: text('company'),
         }),
@@ -114,7 +117,9 @@ export default function RequestForm({ lang }: { lang: Lang }) {
               </div>
               <p className="mt-1 text-sm text-navy/70">{t.detail.extrasNote}</p>
             </fieldset>
-            {q && <Total quote={q} lang={lang} />}
+            <Options name="handover" legend={b.handover} value={pickup ? 'marina' : 'place'} onChange={(v) => setPickup(v === 'marina')} options={[['place', b.atPlace], ['marina', t.marina.name]]} />
+            {pickup && <p className="text-sm text-navy/75">{t.marina.note} <a href={marinaPickup.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t.marina.map}</a></p>}
+            {q && <Total quote={q} lang={lang} pickup={pickup} />}
           </>
         )}
       </section>
