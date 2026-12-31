@@ -10,7 +10,6 @@ export const routes = {
   how: { en: '/how-it-works', es: '/es/como-funciona' },
   contact: { en: '/contact', es: '/es/contacto' },
   build: { en: '/build', es: '/es/arma-tu-estancia' },
-  pay: { en: '/pay', es: '/es/pagar' },
   payDone: { en: '/pay/done', es: '/es/pagar/listo' },
   legal: { en: '/legal', es: '/es/legal' },
 } satisfies Record<string, Record<Lang, string>>;
