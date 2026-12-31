@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { earliestDate, fits, getPackage, packages, quote, type Answer, type Audience, type Lang } from '@/data/packages';
 import { marinaPickup } from '@/config/site';
 import { dict } from '@/i18n/dict';
@@ -25,7 +25,11 @@ export default function RequestForm({ lang }: { lang: Lang }) {
   const [pickup, setPickup] = useState(false);
   const [waText, setWaText] = useState('');
   const [waOpened, setWaOpened] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'opening' | 'sent' | 'error' | 'invalid' | 'card'>('idle');
+
+  const [card, setCard] = useState(false);
+  const [extras, setExtras] = useState<string[]>([]);
+  useEffect(() => { fetch('/api/pay').then((r) => r.json()).then((d) => setCard(d.enabled === true)).catch(() => {}); }, []);
 
   const answer = p?.needs ? stay[p.needs] : '';
 
@@ -42,13 +46,17 @@ export default function RequestForm({ lang }: { lang: Lang }) {
   const min = p ? earliestDate(p) : undefined;
   const early = !!(min && date && date < min);
 
+  const canPay = card && extras.length === 0;
+  const busy = status === 'sending' || status === 'opening' || fit === 'no';
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!p || !size || !q || !place || !stay.place.trim() || fit === 'no' || early) return setStatus('invalid');
-    setStatus('sending');
+    const byCard = (e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'card';
+    setStatus(byCard ? 'opening' : 'sending');
     const f = new FormData(e.currentTarget);
     const text = (k: string) => String(f.get(k) ?? '').trim();
-    const chosen = p.extras.filter((x) => f.getAll('extras').includes(x.en)).map((x) => x[lang]);
+    const chosen = p.extras.filter((x) => extras.includes(x.en)).map((x) => x[lang]);
     // Ready in case the form cannot send: the guest can pass on the same request by WhatsApp.
     setWaOpened(false);
     setWaText([
@@ -65,18 +73,19 @@ export default function RequestForm({ lang }: { lang: Lang }) {
       ...(text('notes') ? [`${b.notes}: ${text('notes')}`] : []),
     ].join('\n'));
     try {
-      const res = await fetch('/api/request', {
+      const res = await fetch(byCard ? '/api/pay' : '/api/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           lang, placeType: place, place: stay.place.trim(), placeId: stay.placeId, date, group, packageId: p.id, sizeId: size.id, alcoholFree: free, units, pickup,
-          answer: p.needs ? answer : undefined, extras: f.getAll('extras'), adult: f.get('adult') === 'on',
+          answer: p.needs ? answer : undefined, extras, adult: f.get('adult') === 'on',
           name: text('name'), phone: text('phone'), notes: text('notes'), company: text('company'),
         }),
       });
+      if (byCard) return res.ok ? window.location.assign((await res.json()).url) : setStatus(res.status === 400 ? 'invalid' : 'card');
       setStatus(res.ok ? 'sent' : res.status === 400 ? 'invalid' : 'error');
     } catch {
-      setStatus('error');
+      setStatus(byCard ? 'card' : 'error');
     }
   }
 
@@ -97,7 +106,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
       <section className="space-y-6">
         <h2 className="text-2xl">{b.s2}</h2>
         <label className="block font-semibold">{b.package}
-          <select required value={id} onChange={(e) => { setId(e.target.value); setSize(''); setFree(false); setUnits(''); }} className="field mt-2">
+          <select required value={id} onChange={(e) => { setId(e.target.value); setSize(''); setFree(false); setUnits(''); setExtras([]); }} className="field mt-2">
             <option value="">{b.choose}</option>
             {packages.map((x) => <option key={x.id} value={x.id} disabled={!!place && fits(x, place) === 'no'}>{x.name}</option>)}
           </select>
@@ -113,7 +122,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
             <fieldset key={p.id}>
               <legend className="font-semibold">{b.extras}</legend>
               <div className="mt-2 grid gap-1">
-                {p.extras.map((x) => <label key={x.en} className="flex items-center gap-3 py-1.5"><input type="checkbox" name="extras" value={x.en} className="h-5 w-5 accent-terracotta-dark" />{x[lang]}</label>)}
+                {p.extras.map((x) => <label key={x.en} className="flex items-center gap-3 py-1.5"><input type="checkbox" name="extras" value={x.en} checked={extras.includes(x.en)} onChange={(e) => setExtras(e.target.checked ? [...extras, x.en] : extras.filter((v) => v !== x.en))} className="h-5 w-5 accent-terracotta-dark" />{x[lang]}</label>)}
               </div>
               <p className="mt-1 text-sm text-navy/70">{t.detail.extrasNote}</p>
             </fieldset>
@@ -131,9 +140,16 @@ export default function RequestForm({ lang }: { lang: Lang }) {
         <label className="block font-semibold">{b.notes}<textarea name="notes" rows={4} maxLength={2000} className="field mt-2" /></label>
         <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
         {q?.hasAlcohol && <label className="flex items-start gap-3"><input type="checkbox" name="adult" required className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta-dark" /><span>{b.adult} {t.detail.alcohol}</span></label>}
-        <button type="submit" disabled={status === 'sending' || fit === 'no'} className="btn-primary w-full disabled:opacity-60">{status === 'sending' ? b.sending : b.send}</button>
-        <p className="text-sm text-navy/75">{t.detail.noCharge} {b.privacy}</p>
-        <div role="alert">{(status === 'error' || status === 'invalid') && <p className="font-semibold text-terracotta-dark">{b[status]}</p>}</div>
+        {canPay && q && (
+          <>
+            <button type="submit" value="card" disabled={busy} className="btn-primary w-full disabled:opacity-60">{status === 'opening' ? t.pay.opening : t.pay.button(q.total)}</button>
+            <p className="text-sm text-navy/75">{t.pay.note(q.total)}</p>
+          </>
+        )}
+        {card && extras.length > 0 && <p className="text-sm text-navy/75">{t.pay.extras}</p>}
+        <button type="submit" disabled={busy} className={`${canPay ? 'btn-outline' : 'btn-primary'} w-full disabled:opacity-60`}>{status === 'sending' ? b.sending : canPay ? t.pay.without : b.send}</button>
+        <p className="text-sm text-navy/75">{!canPay && t.detail.noCharge} {b.privacy}</p>
+        <div role="alert">{(status === 'error' || status === 'invalid') && <p className="font-semibold text-terracotta-dark">{b[status]}</p>}{status === 'card' && <p className="font-semibold text-terracotta-dark">{t.pay.failed}</p>}</div>
         {status === 'error' && <button type="button" onClick={() => { window.open(waLink(waText), '_blank', 'noopener,noreferrer'); setWaOpened(true); }} className="btn-outline w-full">{b.viaWa}</button>}
         {waOpened && <p role="status" className="text-sm">{b.waOpened}</p>}
       </section>

@@ -1,20 +1,24 @@
 import { NextResponse } from 'next/server';
-import { openPayment, payKey, readToken } from '@/lib/pay';
-import { siteOrigin } from '@/lib/origin';
+import { cardEnabled, openPayment } from '@/lib/core';
+import { bad } from '@/lib/email';
+import { readOrder } from '@/lib/order';
+
+export const dynamic = 'force-dynamic';
+
+/** The form shows the card button only when this says so. */
+export const GET = async () => NextResponse.json({ enabled: await cardEnabled() });
 
 export async function POST(req: Request) {
-  const key = payKey(process.env);
-  if (!key) return NextResponse.json({ error: 'off' }, { status: 503 });
   const b = await req.json().catch(() => null);
-  const read = readToken(b?.order, process.env.PAY_LINK_SECRET!);
-  if (!read.ok) return NextResponse.json({ error: read.reason }, { status: 400 });
-  try {
-    const r = await openPayment(read, siteOrigin(req), key);
-    if (r.ok) return NextResponse.json({ url: r.url });
-    if (r.reason === 'paid') return NextResponse.json({ error: 'paid' }, { status: 409 });
-    console.error('pay', read.order.ref, r.detail);
-  } catch (err) {
-    console.error('pay', read.order.ref, (err as Error).message);
-  }
+  if (!b || typeof b !== 'object' || b.company) return bad('body');
+  const o = readOrder(b);
+  if (typeof o === 'string') return bad(o);
+  if (o.extras.length) return bad('extras'); // a person prices those first
+  const { status, data } = await openPayment({
+    l: o.lang, package: o.p.id, size: o.q.size.id, alcoholFree: o.alcoholFree, units: o.q.units, pickup: o.pickup, total: o.q.total, adult: b.adult === true,
+    arrival: o.date, place: o.place, guest: o.name, phone: o.phone, group: o.group, room: o.room, notes: o.notes,
+  });
+  if (status === 200 && typeof data.url === 'string') return NextResponse.json({ url: data.url });
+  console.error('pay', status, data.error);
   return NextResponse.json({ error: 'failed' }, { status: 502 });
 }
